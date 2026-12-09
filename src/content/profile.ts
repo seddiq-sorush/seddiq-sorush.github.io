@@ -15,6 +15,10 @@ export const profile = {
   summary:
     '10+ years shipping software end to end — React and TypeScript front ends, services in Java, Python, C# and Node, and the cloud infrastructure that runs them. Across e-commerce, healthcare and government: platforms serving millions, and mission-critical systems where accuracy matters.',
 
+  /** Résumé summary paragraph — verbatim from the PDF. */
+  resumeSummary:
+    'Lead software engineer with 10+ years designing, building, and shipping software end to end, from React and TypeScript front ends to backend services in Java, Python, C#, and Node, plus the cloud infrastructure that runs them. Builds scalable, reliable systems with the APIs, data models, and integrations behind them, and leads engineering teams through architecture, code review, mentoring, and standards. Experience spans e-commerce, healthcare, and government, including high-traffic platforms serving millions and mission-critical systems where accuracy matters. Currently building hands-on with AI, including model APIs, retrieval, and fine-tuning, on a strong foundation of distributed systems and secure design.',
+
   location: 'San Francisco Bay Area',
   availability: 'Open to Senior, Staff & Lead roles · Bay Area or remote',
   workAuthorization: 'Fully work authorized · no visa sponsorship required',

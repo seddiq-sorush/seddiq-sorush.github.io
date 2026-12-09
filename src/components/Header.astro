@@ -25,8 +25,8 @@ const links = [
     </nav>
 
     <div class="actions">
-      <a class="btn btn-primary btn-sm resume-btn" href={profile.resumePdf}>
-        <Icon name="download" size={16} />
+      <a class="btn btn-primary btn-sm resume-btn" href="/resume">
+        <Icon name="file-text" size={16} />
         Résumé
       </a>
       <ThemeToggle />
@@ -47,6 +47,7 @@ const links = [
     <nav aria-label="Mobile">
       <ul role="list">
         {links.map((l) => <li><a href={l.href} data-close-sheet>{l.label}</a></li>)}
+        <li><a href="/resume" data-close-sheet>Résumé</a></li>
         <li><a href={profile.resumePdf} data-close-sheet>Résumé (PDF)</a></li>
       </ul>
     </nav>

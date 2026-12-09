@@ -12,6 +12,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "resume:pdf": "node scripts/resume-pdf.mjs",
     "format": "prettier -w ."
   },
   "dependencies": {

@@ -116,6 +116,7 @@
     - Mentored developers on modern JavaScript frameworks.
   stack: [Vue, React, React Native, Laravel, Firebase]
   featured: false
+  onResume: false
 
 - id: unionsys
   org: UnionSys Technologies
@@ -125,6 +126,7 @@
   end: '2016'
   summary: Oracle database administration internship.
   featured: false
+  onResume: false
 
 - id: imagination-technologies
   org: Imagination Technologies
@@ -134,6 +136,7 @@
   end: '2015'
   summary: Video-codec optimization in MIPS SIMD assembly; VLSI project exposure.
   featured: false
+  onResume: false
 
 - id: caiat
   org: California Institute of Applied Technology
@@ -144,3 +147,4 @@
   end: null
   summary: Teaching data structures, algorithms, and web technologies.
   featured: false
+  onResume: false

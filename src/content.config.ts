@@ -25,6 +25,8 @@ const experience = defineCollection({
     stack: z.array(z.string()).default([]),
     /** Shown in the main timeline; false = behind "Show earlier roles". */
     featured: z.boolean().default(true),
+    /** Included on /resume (mirrors the PDF). */
+    onResume: z.boolean().default(true),
     /** Slug of a /work case study, if there is one. */
     caseStudy: z.string().optional(),
   }),
