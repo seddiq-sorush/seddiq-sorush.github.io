@@ -1,0 +1,94 @@
+---
+import Icon from '~/components/Icon.astro';
+import { profile, site } from '~/content/profile';
+
+const social = [
+  { href: profile.links.linkedin, label: 'LinkedIn', icon: 'brand-linkedin' },
+  { href: profile.links.github, label: 'GitHub', icon: 'brand-github' },
+  { href: profile.links.x, label: 'X (Twitter)', icon: 'brand-x' },
+  { href: '/rss.xml', label: 'RSS feed', icon: 'rss' },
+] as const;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer" id="contact">
+  <div class="container inner">
+    <div class="cta">
+      <p class="eyebrow">Contact</p>
+      <p class="lead">Hiring for a Senior, Staff or Lead role? I'd like to hear about it.</p>
+      <div class="row">
+        <a class="email mono" href={`mailto:${profile.email}`}>{profile.email}</a>
+      </div>
+      <div class="row">
+        <a class="btn btn-sm" href={profile.resumePdf}>
+          <Icon name="download" size={16} />
+          Résumé (PDF)
+        </a>
+      </div>
+    </div>
+
+    <div class="meta">
+      <ul role="list" class="social">
+        {
+          social.map((s) => (
+            <li>
+              <a class="icon-btn" href={s.href} aria-label={s.label} rel={s.href.startsWith('http') ? 'me noopener' : undefined}>
+                <Icon name={s.icon} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="fine mono">
+        © {year} {profile.name} · Built with Astro · <a href={site.sourceUrl}>Source on GitHub</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .inner {
+    display: grid;
+    gap: var(--space-7);
+    padding-block: var(--space-8) var(--space-6);
+  }
+  .cta {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .lead {
+    font-size: var(--step-2);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: var(--leading-snug);
+    max-width: 30ch;
+  }
+  .email {
+    font-size: var(--step-0);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+  .social {
+    display: flex;
+    gap: var(--space-1);
+    margin-left: calc(var(--space-2) * -1);
+  }
+  .fine {
+    font-size: var(--step--2);
+    color: var(--ink-3);
+  }
+  .fine a {
+    color: inherit;
+  }
+</style>

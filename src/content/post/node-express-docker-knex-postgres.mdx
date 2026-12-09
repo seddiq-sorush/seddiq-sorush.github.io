@@ -2,16 +2,14 @@
 publishDate: 2024-11-21T00:00:00Z
 title: Blog Application with Node, Express, PostgreSQL and Knex.js
 excerpt: In this step by step guide we will learn how to create a Blog application with Node and PostgreSQL with Knex.js ORM.
-image: ~/assets/images/blog-images/node-express-knex-postgres/thumbnail.svg
-category: Mobile App Development
+image: ../../assets/images/blog-images/node-express-knex-postgres/thumbnail.svg
+category: Web Development
 tags:
   - Node
   - Web Development
   - API
   - Express.js
   - Knex.js
-metadata:
-  canonical: https://seddiq-sorush.github.io/node-express-docker-knex-postgres
 ---
 
 
@@ -35,7 +33,7 @@ Below, I'll explain the technologies used in this tutorial. Feel free to skip th
 
 ## Initial Setup
 To follow along with this tutorial, you'll need to install the following technologies. Most of these installations are done via the terminal command line and should work fine on macOS, Linux, or Windows (using cmd or PowerShell).
-#### Node
+### Node
 The easiest way to install Node.js is by using[NVM(Node Version Manager)](https://github.com/nvm-sh/nvm). Alternatively, you can download and install Node.js from the  [Official Website](https://nodejs.org/en).
 ```shell
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
@@ -75,7 +73,7 @@ Once Node is installed, you can confirm the installation by checking the version
 node -v
 ```
 
-#### Docker
+### Docker
 The easiest way to use Docker is to install [Docker Desktop ](https://www.docker.com/products/docker-desktop/) (Free for personal use). Alternatively, you can install docker via [Homebrew](https://brew.sh/) (on macOS)
 ```shell
 # # To install Homebrew (if not already installed)
@@ -123,7 +121,7 @@ docker exec -it postgres-container psql -U myuser -d mydb # you need to enter yo
 ```
 This command opens an interactive terminal inside the container and connects to the mydb database using the myuser credentials.
 
-#### Postman
+### Postman
 To test our APIs we'll use Postman [Downlaod from Official Website](https://www.postman.com/downloads/)
 
 
@@ -347,7 +345,7 @@ We now use the `Knex` [Migration CLI](https://knexjs.org/guide/migrations.html#m
 knex migrate:make users # knex migrate: make table_name
 ```
 The command above will generate a migration file (the code to create a table in the database) and place it in the `data/migrations` folder.
-![Migration](~/assets/images/blog-images/node-express-knex-postgres/migration.png)
+![Migration](../../assets/images/blog-images/node-express-knex-postgres/migration.png)
 The Migration file contains two methods. `up` and `down`.
 
 ```javascript
@@ -434,7 +432,7 @@ Now, let's run our migrations. This will create the respective tables in the dat
 knex migrate:latest
 ```
 This will create four tables: two for tracking migrations and the other two are `users` and `posts` tables.
-![Migration](~/assets/images/blog-images/node-express-knex-postgres/migrate-latest.png)
+![Migration](../../assets/images/blog-images/node-express-knex-postgres/migrate-latest.png)
 A few other Migration commands:
 | Command                          | Description                                                             |
 |----------------------------------|-------------------------------------------------------------------------|
@@ -458,7 +456,7 @@ knex seed:make users # knex seed:make seed_name
 ```
 The command above will generate a seed file, which contains the code to insert data into the database, and place it in the `data/seeds` folder.
 
-![Seed](~/assets/images/blog-images/node-express-knex-postgres/seed.png)
+![Seed](../../assets/images/blog-images/node-express-knex-postgres/seed.png)
 
 The seed file includes a `seed` method that will populate the database with data when executed.
 
@@ -890,7 +888,7 @@ Now that we've created the `users` and `posts` routes, we can test them using `P
 
 **For Example:**
 
-#### **GET /users**
+### **GET /users**
 - URL: `http://localhost:5000/users`
 - **Example Response**:
   ```json

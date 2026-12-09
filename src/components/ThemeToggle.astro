@@ -1,0 +1,57 @@
+---
+import Icon from '~/components/Icon.astro';
+---
+
+<button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle dark mode" aria-pressed="false">
+  <Icon name="moon" class="when-light" />
+  <Icon name="sun" class="when-dark" />
+</button>
+
+<style>
+  .theme-toggle :global(.when-dark) {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .theme-toggle :global(.when-dark) {
+    display: block;
+  }
+  :global(:root[data-theme='dark']) .theme-toggle :global(.when-light) {
+    display: none;
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+
+  function setTheme(theme: 'light' | 'dark', persist = true) {
+    root.dataset.theme = theme;
+    if (persist) {
+      try {
+        localStorage.setItem('theme', theme);
+      } catch {}
+    }
+    for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+      btn.setAttribute('aria-pressed', String(theme === 'dark'));
+    }
+  }
+
+  const current = () => (root.dataset.theme === 'dark' ? 'dark' : 'light');
+  setTheme(current(), false);
+
+  document.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('[data-theme-toggle]')) {
+      setTheme(current() === 'dark' ? 'light' : 'dark');
+    }
+  });
+
+  // Follow OS changes until the visitor picks a theme explicitly.
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem('theme');
+    } catch {}
+    if (!stored) setTheme(e.matches ? 'dark' : 'light', false);
+  });
+
+  // Let other islands (⌘K palette) toggle the theme too.
+  document.addEventListener('theme:toggle', () => setTheme(current() === 'dark' ? 'light' : 'dark'));
+</script>

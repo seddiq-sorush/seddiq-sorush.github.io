@@ -1,24 +1,50 @@
 ---
-import Layout from '~/layouts/Layout.astro';
-import { getHomePermalink } from '~/utils/permalinks';
-
-const title = `Error 404`;
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Icon from '~/components/Icon.astro';
 ---
 
-<Layout metadata={{ title }}>
-  <section class="flex items-center h-full p-16">
-    <div class="container flex flex-col items-center justify-center px-5 mx-auto my-8">
-      <div class="max-w-md text-center">
-        <h2 class="mb-8 font-bold text-9xl">
-          <span class="sr-only">Error</span>
-          <span class="text-primary">404</span>
-        </h2>
-        <p class="text-3xl font-semibold md:text-3xl">Sorry, we couldn't find this page.</p>
-        <p class="mt-4 mb-8 text-lg text-muted dark:text-slate-400">
-          But dont worry, you can find plenty of other things on our homepage.
-        </p>
-        <a rel="noopener noreferrer" href={getHomePermalink()} class="btn ml-4">Back to homepage</a>
-      </div>
+<BaseLayout title="Page not found" noindex>
+  <section class="container section nf">
+    <p class="mono code" aria-hidden="true">$ curl -I {Astro.url.pathname}<br /><span>HTTP/2 404</span></p>
+    <h1>This page doesn't exist.</h1>
+    <p class="lead">It may have moved when the site was rebuilt. Everything worth finding is a click away.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/">Go to the home page <Icon name="arrow-right" size={16} /></a>
+      <a class="btn" href="/blog">Read the writing</a>
     </div>
   </section>
-</Layout>
+</BaseLayout>
+
+<style>
+  .nf {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+  .code {
+    font-size: var(--step--1);
+    color: var(--ink-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .code span {
+    color: var(--accent);
+  }
+  h1 {
+    font-size: var(--step-4);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-tight);
+  }
+  .lead {
+    font-size: var(--step-1);
+    color: var(--ink-2);
+    max-width: 45ch;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>
