@@ -8,4 +8,50 @@ stack: [React, TypeScript, Python, .NET Core, PostgreSQL, Kafka, Keycloak]
 order: 1
 ---
 
-Full case study coming soon.
+import ScersDiagram from '~/components/diagrams/ScersDiagram.astro';
+import Todo from '~/components/Todo.astro';
+
+## Context
+
+The Sacramento County Employees' Retirement System (SCERS) runs the pension and benefits records for county employees and retirees. County staff use its applications every day, and the data they work with (member records, service history, benefits) has to be right, because people's retirement income depends on it.
+
+Those applications were legacy software. The goal of the program is to rebuild them as service-oriented web platforms on a modern stack without losing or corrupting a single record along the way. <Todo>scale: how many members/records, and roughly how old the legacy system is?</Todo>
+
+## My role
+
+I'm the lead software engineer on a team of four. I own the architecture, the data models and the REST APIs, and I lead the team through design decisions, code review and engineering standards. I also write production code across the stack, and own delivery through deployment, observability and production support.
+
+## Constraints
+
+- **Accuracy over speed.** A migrated record that doesn't match the source is worse than no migration at all.
+- **Public-sector security and compliance.** Sensitive member and benefits data, strict access control, and auditability.
+- **High availability.** Staff rely on the systems daily, so changes have to land without disrupting their work.
+- **A small team.** Four engineers, so the architecture has to stay simple enough to own end to end.
+
+## Architecture
+
+<ScersDiagram />
+
+React and TypeScript front ends sit over .NET Core and Python services that expose REST APIs. PostgreSQL is the system of record. Sign-in and authorization go through Keycloak using OAuth 2.0 and OpenID Connect. Integrations with other systems are event-driven over Kafka rather than point-to-point calls.
+
+## Key decisions and trade-offs
+
+**Reconciliation as part of the migration, not an afterthought.** Every migration run is checked against the source with reconciliation and integrity checks. That costs extra build time and makes runs slower, but it turns "we think the data moved correctly" into something we can show. <Todo>how reconciliation works in practice (row counts, checksums, per-member balance checks?) and how mismatches are handled</Todo>
+
+**Standard identity instead of custom auth.** Using Keycloak with OAuth 2.0 / OIDC puts authentication and role-based access on a well-understood standard. The trade-off is running and configuring another component, in exchange for not owning security-critical code.
+
+**Events for integrations.** Kafka decouples the new services from the systems around them, so each side can change and deploy on its own schedule. The cost is operational: another platform to run, and eventual consistency to design for. <Todo>which integrations moved to events, and what they replaced</Todo>
+
+**Two service languages, on purpose.** .NET Core and Python each serve parts of the platform. <Todo>why the split, and where each one is used</Todo>
+
+## Results
+
+The work is ongoing, so these are early results.
+
+- Legacy applications are being rebuilt as service-oriented web platforms, with migrations verified by reconciliation and integrity checks.
+- Secure, standards-based access (OAuth 2.0 / OIDC) across the new platform.
+- <Todo>metric: records migrated, mismatches caught before go-live, time saved for staff, uptime, or apps retired so far</Todo>
+
+## Stack
+
+React · TypeScript · .NET Core / C# · Python · PostgreSQL · Apache Kafka · Keycloak (OAuth 2.0 / OIDC) · REST · CI/CD and observability tooling

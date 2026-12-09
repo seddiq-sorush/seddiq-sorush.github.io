@@ -8,4 +8,47 @@ stack: [Java, Spring, React, Vue, LitElement, Jenkins, Docker, Kubernetes]
 order: 2
 ---
 
-Full case study coming soon.
+import WsiDiagram from '~/components/diagrams/WsiDiagram.astro';
+import Todo from '~/components/Todo.astro';
+
+## Context
+
+Williams-Sonoma runs a high-traffic e-commerce platform serving millions of customers across its brands. Many teams ship to the same storefront, and when they all depend on one front end and one release train, a change in one area can block, or break, everyone else.
+
+## My role
+
+I was a Lead Software Engineer leading a team of five, on-site and offshore. My team built and scaled customer-facing features, including Wedding Registry, Buy Online / Pickup In Store, and mobile conversion improvements. I architected the micro-frontend platform those features ran on, owned the CI/CD pipeline and container orchestration, set the code-review and testing standards, and mentored the engineers on the team.
+
+## Constraints
+
+- **Traffic and revenue.** Defects on a storefront serving millions show up as lost sales, so reliability mattered more than speed.
+- **Many teams, one site.** Teams needed to build and release on their own schedules without stepping on each other.
+- **Mixed front-end stacks.** React, Vue and LitElement were all in use, so the platform couldn't assume one framework.
+- **A distributed team.** On-site and offshore engineers working across time zones.
+
+## Architecture
+
+<WsiDiagram />
+
+The micro-frontend platform composes independently built and deployed front ends into one storefront. Each feature area is owned by a team, ships through the containerized CI/CD pipeline (Jenkins, Docker, Kubernetes), and calls Java and Spring services behind it. <Todo>how front ends are composed (build-time, server-side, or client-side), and how shared UI and state are handled</Todo>
+
+## Key decisions and trade-offs
+
+**Independent deployability over a single release train.** Splitting the front end means a team can ship Wedding Registry without waiting on, or risking, another team's release. The cost is real: more deployable units to maintain, and discipline needed to keep a consistent look and avoid shipping duplicate code to shoppers. <Todo>how you kept bundle size and UI consistency under control</Todo>
+
+**Framework-agnostic boundaries.** Because React, Vue and LitElement all coexisted, the boundaries between front ends had to be framework-neutral. <Todo>what the contract between micro-frontends was (web components, events, shared APIs?)</Todo>
+
+**One owned pipeline, containerized end to end.** Owning CI/CD with Jenkins, Docker and Kubernetes gave every front end the same path to production, with the same quality gates in front of it.
+
+**Standards as a reliability tool.** Testing, observability and code-review standards were how we cut production defects, not just process for its own sake.
+
+## Results
+
+- A micro-frontend platform that let teams build and deploy independently.
+- Shipped Wedding Registry, Buy Online / Pickup In Store, and mobile conversion features on a platform serving millions.
+- Improved deploy reliability and reduced production defects. <Todo>metric: deploy frequency, lead time, or defect reduction, if you can share one</Todo>
+- Mentored engineers across a distributed team.
+
+## Stack
+
+Java · Spring · React · Vue · LitElement · TypeScript · Jenkins · Docker · Kubernetes

@@ -308,3 +308,128 @@ pre.astro-code {
     display: none !important;
   }
 }
+
+/* ---------- Architecture diagrams (hand-authored inline SVG) ---------- */
+.diagram {
+  margin-block: var(--space-6);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--surface);
+}
+.diagram svg {
+  width: 100%;
+  height: auto;
+  font-family: var(--font-mono);
+}
+.diagram figcaption {
+  margin-top: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  color: var(--ink-3);
+}
+.diagram .box {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+.diagram .box-accent {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+}
+.diagram .box-ghost {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-dasharray: 4 4;
+}
+.diagram .t {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+.diagram .t-sub {
+  fill: var(--ink-3);
+  font-size: 11px;
+}
+.diagram .t-label {
+  fill: var(--ink-3);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.diagram .edge {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.25;
+}
+.diagram .edge-accent {
+  stroke: var(--accent);
+}
+.diagram .edge-dash {
+  stroke-dasharray: 4 3;
+}
+.diagram .arrowhead {
+  fill: var(--ink-3);
+}
+
+/* ---------- Long-form prose (posts, case studies) ---------- */
+.prose {
+  color: var(--ink-2);
+}
+.prose > * + * {
+  margin-top: 1.25em;
+}
+.prose h2,
+.prose h3 {
+  color: var(--ink);
+  margin-top: 2em;
+}
+.prose h2 {
+  font-size: var(--step-2);
+}
+.prose h3 {
+  font-size: var(--step-1);
+}
+.prose strong {
+  color: var(--ink);
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.25em;
+}
+.prose li + li {
+  margin-top: 0.4em;
+}
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  padding: 0.15em 0.35em;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.prose img {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+.prose blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: var(--space-4);
+  color: var(--ink-2);
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+  display: block;
+  overflow-x: auto;
+}
+.prose th,
+.prose td {
+  border: 1px solid var(--line);
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+}

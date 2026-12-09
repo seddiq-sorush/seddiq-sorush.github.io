@@ -8,4 +8,43 @@ stack: [C#, ASP.NET, SQL Server]
 order: 3
 ---
 
-Full case study coming soon.
+import PassportDiagram from '~/components/diagrams/PassportDiagram.astro';
+import Todo from '~/components/Todo.astro';
+
+## Context
+
+At Afghanistan's Ministry of Communications and Information Technology, I worked on the national Online Passport System, which moved part of the passport process online for citizens across the country. It served more than 10,000 users a day. <Todo>what the system replaced, and which steps it moved online (application, appointment booking, payment, status tracking?)</Todo>
+
+## My role
+
+I was a software engineer on the system and built it with C#, ASP.NET and SQL Server. <Todo>your exact scope: did you lead the design, and how big was the team?</Todo>
+
+In the same role I contributed to a Government Resource Planning platform that was adopted across government offices.
+
+## Constraints
+
+- **National scale, public stakes.** A passport system is identity infrastructure. Every citizen who uses it needs it to be available and correct.
+- **Daily volume.** 10,000+ users a day. <Todo>peak load, if known</Todo>
+- **Sensitive personal data.** Identity records call for careful access control and data integrity.
+
+## Architecture
+
+<PassportDiagram />
+
+A C# / ASP.NET web application backed by SQL Server. <Todo>main components, integrations, and hosting — only what you can share publicly</Todo>
+
+## Key decisions and trade-offs
+
+**A proven, conservative stack.** C#, ASP.NET and SQL Server were a mature, well-supported combination for a government system that had to be dependable from day one, and one that local teams could maintain afterwards. The trade-off was choosing stability and maintainability over newer tools. <Todo>confirm this was the reasoning, or replace it with yours</Todo>
+
+**The database as the source of truth.** With identity records at stake, integrity in SQL Server (constraints, transactions) matters more than flexibility. <Todo>any specific design choices here</Todo>
+
+## Results
+
+- A national Online Passport System in production, serving 10,000+ users a day.
+- Contributions to a Government Resource Planning platform adopted across government offices.
+- <Todo>metric: processing time before vs. after, applications handled, or reduction in in-person visits</Todo>
+
+## Stack
+
+C# · ASP.NET · SQL Server
