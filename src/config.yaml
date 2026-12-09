@@ -21,9 +21,9 @@ metadata:
   openGraph:
     site_name: Seddiq Sorush
     images:
-      - url: "~/assets/images/my-photo.png"
-        width: 1287
-        height: 1515
+      - url: "~/assets/images/my-photo.jpg"
+        width: 900
+        height: 1059
     type: website
   twitter:
     handle: "@SeddiqSorush"
