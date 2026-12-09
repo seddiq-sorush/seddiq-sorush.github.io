@@ -1,0 +1,150 @@
+---
+import Icon from '~/components/Icon.astro';
+import { nowItems } from '~/content/now';
+import { profile } from '~/content/profile';
+
+const statusLabel = { done: 'completed', building: 'building', ongoing: 'ongoing' } as const;
+---
+
+<section class="section" id="now" aria-labelledby="now-title">
+  <div class="container split">
+    <div class="col">
+      <header class="section-head">
+        <p class="eyebrow"><span class="idx">04</span> / Now</p>
+        <h2 id="now-title">Currently</h2>
+      </header>
+      <ul role="list" class="now">
+        {
+          nowItems.map((n) => (
+            <li>
+              <span class={`status mono s-${n.status}`}>{statusLabel[n.status]}</span>
+              <div>
+                <h3>
+                  {n.href ? (
+                    <a href={n.href} rel="noopener">
+                      {n.title}
+                      <Icon name="arrow-up-right" size={14} />
+                    </a>
+                  ) : (
+                    n.title
+                  )}
+                </h3>
+                <p>{n.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="col" id="teaching">
+      <header class="section-head">
+        <p class="eyebrow"><span class="idx">05</span> / Teaching &amp; credentials</p>
+        <h2>Teaching</h2>
+      </header>
+      <p class="teach">
+        <strong>{profile.teaching.title}, {profile.teaching.org}</strong> — teaching {profile.teaching.subjects} since {profile.teaching.since}.
+      </p>
+      <dl class="creds">
+        <div>
+          <dt class="mono">Education</dt>
+          <dd>{profile.education.degree}, {profile.education.school} ({profile.education.years})</dd>
+        </div>
+        <div>
+          <dt class="mono">Certifications</dt>
+          <dd>
+            <ul role="list">
+              {
+                profile.certifications.map((c) => (
+                  <li>
+                    {c.issuer} {c.name} ({c.year})
+                  </li>
+                ))
+              }
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .split {
+    display: grid;
+    gap: var(--space-8);
+  }
+  @media (min-width: 64rem) {
+    .split {
+      grid-template-columns: 1.3fr 1fr;
+      gap: var(--space-9);
+    }
+  }
+  .section-head {
+    margin-bottom: var(--space-6);
+  }
+  .now {
+    border-top: 1px solid var(--line);
+  }
+  .now > li {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--line);
+  }
+  .status {
+    font-size: var(--step--2);
+    color: var(--ink-3);
+    padding-top: 0.35em;
+  }
+  .s-building {
+    color: var(--accent);
+  }
+  h3 {
+    font-size: var(--step-0);
+    margin-bottom: var(--space-1);
+  }
+  h3 a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  h3 a:hover {
+    color: var(--accent);
+  }
+  .now p {
+    color: var(--ink-2);
+    font-size: var(--step--1);
+  }
+  .teach {
+    color: var(--ink-2);
+    margin-bottom: var(--space-6);
+  }
+  .teach strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .creds {
+    display: grid;
+    gap: var(--space-4);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+  .creds dt {
+    font-size: var(--step--2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+    margin-bottom: var(--space-1);
+  }
+  .creds dd {
+    color: var(--ink-2);
+    font-size: var(--step--1);
+  }
+  .creds li + li {
+    margin-top: var(--space-1);
+  }
+</style>

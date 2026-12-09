@@ -1,0 +1,244 @@
+---
+/**
+ * Career timeline as a commit log: one row per role, newest first, expands
+ * inline with native <details> (no JS). Data: src/content/experience.yaml.
+ */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { formatRange, ledgerDate } from '~/lib/format';
+
+type Role = CollectionEntry<'experience'>;
+
+const all = (await getCollection('experience')).sort((a, b) => b.data.start.localeCompare(a.data.start));
+// Teaching has its own block; the log is industry roles only.
+const roles = all.filter((r) => r.data.employmentType !== 'adjunct');
+const featured = roles.filter((r) => r.data.featured);
+const earlier = roles.filter((r) => !r.data.featured);
+
+const typeLabel = (r: Role) => (r.data.employmentType === 'full-time' ? null : r.data.employmentType);
+---
+
+<section class="section" id="experience" aria-labelledby="exp-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow"><span class="idx">02</span> / Experience</p>
+      <h2 id="exp-title">git log --career</h2>
+      <p>Newest first. Open any entry for the detail.</p>
+    </header>
+
+    {
+      [featured, earlier].map((list, i) => {
+        const rows = list.map((r) => (
+          <li>
+            <details class="entry">
+              <summary>
+                <span class="date mono">
+                  <span class="hash">{ledgerDate(r.data.start)}</span>
+                  <span class="to">→ {ledgerDate(r.data.end)}</span>
+                </span>
+                <span class="what">
+                  <span class="headline">
+                    <strong class="org">{r.data.orgShort ?? r.data.org}</strong>
+                    <span class="title">{r.data.title}</span>
+                    {typeLabel(r) && <span class="chip type">{typeLabel(r)}</span>}
+                  </span>
+                  <span class="one-line">{r.data.summary}</span>
+                </span>
+                <span class="toggle mono" aria-hidden="true" />
+              </summary>
+              <div class="detail">
+                <p class="meta mono">
+                  {r.data.org}
+                  {r.data.location && ` · ${r.data.location}`} · {formatRange(r.data.start, r.data.end)}
+                </p>
+                {r.data.highlights.length > 0 && (
+                  <ul class="highlights">
+                    {r.data.highlights.map((h) => (
+                      <li>{h}</li>
+                    ))}
+                  </ul>
+                )}
+                {r.data.stack.length > 0 && (
+                  <ul role="list" class="chips" aria-label="Stack">
+                    {r.data.stack.map((t) => (
+                      <li class="chip">{t}</li>
+                    ))}
+                  </ul>
+                )}
+                {r.data.caseStudy && (
+                  <a class="case-link" href={`/work/${r.data.caseStudy}`}>
+                    Read the case study →
+                  </a>
+                )}
+              </div>
+            </details>
+          </li>
+        ));
+        return i === 0 ? (
+          <ol role="list" class="log">
+            {rows}
+          </ol>
+        ) : (
+          <details class="earlier">
+            <summary class="btn btn-sm">Show earlier roles ({earlier.length})</summary>
+            <ol role="list" class="log">
+              {rows}
+            </ol>
+          </details>
+        );
+      })
+    }
+  </div>
+</section>
+
+<style>
+  .log {
+    border-top: 1px solid var(--line);
+  }
+  .entry {
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .entry > summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-1) var(--space-5);
+    padding: var(--space-4) 0;
+    border-radius: var(--radius-sm);
+  }
+  .entry > summary:hover .org {
+    color: var(--accent);
+  }
+  .date {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: var(--space-2);
+    font-size: var(--step--1);
+  }
+  .hash {
+    color: var(--accent);
+  }
+  .to {
+    color: var(--ink-3);
+  }
+  .what {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+  .headline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-3);
+  }
+  .org {
+    font-weight: 600;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .title {
+    color: var(--ink-2);
+  }
+  .type {
+    text-transform: lowercase;
+  }
+  .one-line {
+    color: var(--ink-3);
+    font-size: var(--step--1);
+  }
+  .toggle {
+    grid-row: 2;
+    grid-column: 2;
+    align-self: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    color: var(--ink-3);
+    font-size: var(--step--1);
+  }
+  .toggle::before {
+    content: '+';
+  }
+  .entry[open] .toggle::before {
+    content: '−';
+  }
+  .entry[open] .toggle {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .detail {
+    display: grid;
+    gap: var(--space-4);
+    padding: 0 0 var(--space-5);
+    max-width: var(--measure);
+  }
+  .meta {
+    font-size: var(--step--2);
+    color: var(--ink-3);
+  }
+  .highlights {
+    display: grid;
+    gap: var(--space-2);
+    padding-left: 1.1em;
+    color: var(--ink-2);
+  }
+  .highlights li::marker {
+    color: var(--accent);
+  }
+  .case-link {
+    font-size: var(--step--1);
+    font-weight: 550;
+  }
+
+  @media (min-width: 48rem) {
+    .entry > summary {
+      grid-template-columns: 11rem 1fr auto;
+      align-items: start;
+    }
+    .date {
+      grid-column: auto;
+      flex-direction: column;
+      gap: 0;
+      padding-top: 0.15em;
+    }
+    .toggle {
+      grid-row: auto;
+      grid-column: auto;
+    }
+    .detail {
+      margin-left: calc(11rem + var(--space-5));
+    }
+  }
+
+  .earlier {
+    margin-top: var(--space-5);
+  }
+  .earlier > summary {
+    display: inline-flex;
+    margin-bottom: var(--space-4);
+  }
+  .earlier[open] > summary {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .entry[open] .detail,
+    .earlier[open] .log {
+      animation: reveal var(--dur) var(--ease-out);
+    }
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+    }
+  }
+</style>

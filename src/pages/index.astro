@@ -1,14 +1,18 @@
 ---
-// Phase 3 placeholder — the full home page lands in Phase 4.
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import { profile } from '~/content/profile';
+import Hero from '~/components/home/Hero.astro';
+import ImpactStrip from '~/components/home/ImpactStrip.astro';
+import SelectedWork from '~/components/home/SelectedWork.astro';
+import Timeline from '~/components/home/Timeline.astro';
+import Skills from '~/components/home/Skills.astro';
+import Now from '~/components/home/Now.astro';
 ---
 
-<BaseLayout>
-  <section class="container section">
-    <p class="eyebrow"><span class="idx">//</span> {profile.role}</p>
-    <h1>{profile.name}</h1>
-    <p>{profile.summary}</p>
-    <p><a class="btn btn-primary" href={profile.resumePdf}>Download résumé</a></p>
-  </section>
+<BaseLayout ogType="profile">
+  <Hero />
+  <ImpactStrip />
+  <SelectedWork />
+  <Timeline />
+  <Skills />
+  <Now />
 </BaseLayout>

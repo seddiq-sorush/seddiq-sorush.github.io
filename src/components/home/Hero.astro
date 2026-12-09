@@ -1,0 +1,205 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from '~/components/Icon.astro';
+import CopyEmail from '~/components/CopyEmail.astro';
+import portrait from '~/assets/images/portrait.jpg';
+import { profile } from '~/content/profile';
+---
+
+<section class="hero" aria-labelledby="hero-name">
+  <div class="container grid">
+    <div class="copy">
+      <p class="status mono">
+        <span class="dot" aria-hidden="true"></span>
+        {profile.availability}
+      </p>
+
+      <p class="eyebrow role">{profile.role} · {profile.specialty}</p>
+      <h1 id="hero-name">{profile.name}</h1>
+      <p class="positioning">{profile.positioning}</p>
+      <p class="summary">{profile.summary}</p>
+
+      <p class="proof mono">
+        <span class="years">{profile.yearsExperience} yrs</span>
+        {profile.notableOrgs.map((o) => <span class="org">{o}</span>)}
+      </p>
+
+      <div class="ctas">
+        <a class="btn btn-primary" href={profile.resumePdf}>
+          <Icon name="download" size={16} />
+          Download résumé
+        </a>
+        <CopyEmail />
+        <span class="socials">
+          <a class="icon-btn" href={profile.links.linkedin} aria-label="LinkedIn" rel="me noopener">
+            <Icon name="brand-linkedin" />
+          </a>
+          <a class="icon-btn" href={profile.links.github} aria-label="GitHub" rel="me noopener">
+            <Icon name="brand-github" />
+          </a>
+        </span>
+      </div>
+
+      <p class="where mono">
+        <Icon name="map-pin" size={14} />
+        {profile.location} · {profile.workAuthorization}
+      </p>
+    </div>
+
+    <figure class="photo">
+      <Picture
+        src={portrait}
+        alt={`Portrait of ${profile.name}`}
+        formats={['avif', 'webp']}
+        widths={[176, 320, 480]}
+        sizes="(min-width: 64rem) 320px, (min-width: 48rem) 240px, 88px"
+        loading="eager"
+        decoding="async"
+      />
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: clamp(2.5rem, 1.5rem + 5vw, 6rem) clamp(2.5rem, 2rem + 3vw, 4.5rem);
+    overflow: hidden;
+  }
+  /* Blueprint grid — CSS only, hero only, fades out toward the content edge. */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: -1px -1px;
+    mask-image: radial-gradient(ellipse 80% 90% at 70% 20%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 90% at 70% 20%, #000 30%, transparent 75%);
+    pointer-events: none;
+  }
+  .grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+  .copy {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 44rem;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    justify-self: start;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: var(--step--2);
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .dot {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .role {
+    margin-top: var(--space-2);
+    color: var(--ink-2);
+  }
+  h1 {
+    font-size: var(--step-4);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+    font-weight: 650;
+  }
+  .positioning {
+    font-size: var(--step-2);
+    line-height: var(--leading-snug);
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    max-width: 28ch;
+  }
+  .summary {
+    color: var(--ink-2);
+    max-width: var(--measure);
+  }
+
+  .proof {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .proof .years {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .proof span + span::before {
+    content: '/';
+    margin-right: var(--space-3);
+    color: var(--line-strong);
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+  .socials {
+    display: inline-flex;
+    gap: var(--space-1);
+  }
+  .where {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--step--2);
+    color: var(--ink-3);
+  }
+
+  .photo {
+    grid-row: 1;
+    width: 88px;
+  }
+  .photo :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+  }
+
+  @media (min-width: 48rem) {
+    .grid {
+      grid-template-columns: 1fr 240px;
+      gap: var(--space-8);
+    }
+    .photo {
+      grid-row: auto;
+      width: 100%;
+      margin-top: var(--space-8);
+    }
+  }
+  @media (min-width: 64rem) {
+    .grid {
+      grid-template-columns: 1fr 320px;
+    }
+  }
+</style>

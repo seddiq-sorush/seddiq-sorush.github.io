@@ -101,6 +101,7 @@
     - Contributed to a Government Resource Planning platform adopted across government offices.
   stack: [C#, ASP.NET, SQL Server]
   caseStudy: national-passport-system
+  featured: false
 
 - id: speensoft
   org: Speensoft
