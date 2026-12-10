@@ -9,13 +9,12 @@ order: 1
 ---
 
 import ScersDiagram from '~/components/diagrams/ScersDiagram.astro';
-import Todo from '~/components/Todo.astro';
 
 ## Context
 
-The Sacramento County Employees' Retirement System (SCERS) runs the pension and benefits records for county employees and retirees. County staff use its applications every day, and the data they work with (member records, service history, benefits) has to be right, because people's retirement income depends on it.
+The Sacramento County Employees' Retirement System (SCERS) runs the pension and benefits records for more than 100,000 members: active employees, retirees, deceased members and their beneficiaries. County staff use its applications every day, and the data they work with (member records, service history, benefits, and the internal workflow behind each retirement case) has to be right, because people's retirement income depends on it.
 
-Those applications were legacy software. The goal of the program is to rebuild them as service-oriented web platforms on a modern stack without losing or corrupting a single record along the way. <Todo>scale: how many members/records, and roughly how old the legacy system is?</Todo>
+Those applications were legacy software holding millions of records. The goal of the program is to rebuild them as service-oriented web platforms on a modern stack without losing or corrupting a single record along the way.
 
 ## My role
 
@@ -32,25 +31,25 @@ I'm the lead software engineer on a team of four. I own the architecture, the da
 
 <ScersDiagram />
 
-React and TypeScript front ends sit over .NET Core and Python services that expose REST APIs. PostgreSQL is the system of record. Sign-in and authorization go through Keycloak using OAuth 2.0 and OpenID Connect. Integrations with other systems are event-driven over Kafka rather than point-to-point calls.
+React and TypeScript front ends sit over .NET Core services that expose REST APIs, with Python handling data processing and reporting. PostgreSQL is the system of record. Sign-in and authorization go through Keycloak using OAuth 2.0 and OpenID Connect. Services communicate through events on Kafka: each service publishes to partitioned topics, and consumer services process the events independently.
 
 ## Key decisions and trade-offs
 
-**Reconciliation as part of the migration, not an afterthought.** Every migration run is checked against the source with reconciliation and integrity checks. That costs extra build time and makes runs slower, but it turns "we think the data moved correctly" into something we can show. <Todo>how reconciliation works in practice (row counts, checksums, per-member balance checks?) and how mismatches are handled</Todo>
+**Reconciliation as part of the migration, not an afterthought.** Every migration is checked against the source at three levels: comparing data rows between the legacy and new databases, spot-checking randomly sampled records field by field, and comparing the new Power BI dashboards against the legacy dashboards they replace, so the totals the business relies on must match too. That costs extra time on every run, but it turns "we think the data moved correctly" into something we can show.
 
 **Standard identity instead of custom auth.** Using Keycloak with OAuth 2.0 / OIDC puts authentication and role-based access on a well-understood standard. The trade-off is running and configuring another component, in exchange for not owning security-critical code.
 
-**Events for integrations.** Kafka decouples the new services from the systems around them, so each side can change and deploy on its own schedule. The cost is operational: another platform to run, and eventual consistency to design for. <Todo>which integrations moved to events, and what they replaced</Todo>
+**Events between services.** Services publish events to Kafka instead of calling each other directly. Partitioned topics let consumers process events in parallel, and each service can change and deploy on its own schedule. The cost is operational: another platform to run, and eventual consistency to design for.
 
-**Two service languages, on purpose.** .NET Core and Python each serve parts of the platform. <Todo>why the split, and where each one is used</Todo>
+**Two languages, each where it's strongest.** .NET Core is the main backend language: the web application backend, the microservices, and authentication. Python handles the data-heavy work: extracting and processing data, generating reports, splitting PDF reports, and data analysis. The cost is maintaining two toolchains; the benefit is using each language for the work it fits best.
 
 ## Results
 
 The work is ongoing, so these are early results.
 
-- Legacy applications are being rebuilt as service-oriented web platforms, with migrations verified by reconciliation and integrity checks.
-- Secure, standards-based access (OAuth 2.0 / OIDC) across the new platform.
-- <Todo>metric: records migrated, mismatches caught before go-live, time saved for staff, uptime, or apps retired so far</Todo>
+- Most of the legacy data, millions of records, has been migrated, and the rest is in progress.
+- Reconciliation surfaced a large number of mismatched and missing required fields. The team traced each one back through the legacy applications and reports to recover the correct data instead of carrying the gaps forward.
+- Legacy applications are being rebuilt as service-oriented web platforms, with secure, standards-based access (OAuth 2.0 / OIDC) across the new platform.
 
 ## Stack
 

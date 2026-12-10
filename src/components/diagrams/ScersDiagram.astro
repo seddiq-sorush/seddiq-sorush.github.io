@@ -3,9 +3,9 @@
     <title id="scers-d-title">SCERS modernization — simplified architecture</title>
     <desc id="scers-d-desc">
       County staff use React and TypeScript web apps that sign in through Keycloak (OAuth 2.0 / OpenID Connect) and call
-      .NET Core and Python services over REST. Services use PostgreSQL as the system of record and publish and consume
-      events on Kafka for integrations. Data from the legacy system is migrated into PostgreSQL with reconciliation and
-      integrity checks.
+      .NET Core services over REST, with Python for data processing and reports. Services use PostgreSQL as the system
+      of record and publish events to partitioned Kafka topics that consumer services process. Data from the legacy
+      system is migrated into PostgreSQL with reconciliation checks.
     </desc>
     <defs>
       <marker id="scers-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -30,12 +30,12 @@
     <!-- Services -->
     <rect class="box box-accent" x="230" y="140" width="200" height="64" rx="6"></rect>
     <text class="t" x="330" y="167" text-anchor="middle">Services</text>
-    <text class="t-sub" x="330" y="186" text-anchor="middle">.NET Core · Python · REST</text>
+    <text class="t-sub" x="330" y="186" text-anchor="middle">.NET Core APIs · Python data</text>
 
     <!-- Kafka -->
     <rect class="box" x="490" y="140" width="170" height="64" rx="6"></rect>
     <text class="t" x="575" y="167" text-anchor="middle">Kafka</text>
-    <text class="t-sub" x="575" y="186" text-anchor="middle">event-driven integrations</text>
+    <text class="t-sub" x="575" y="186" text-anchor="middle">partitioned topics</text>
 
     <!-- PostgreSQL -->
     <rect class="box" x="230" y="270" width="200" height="60" rx="6"></rect>
@@ -47,9 +47,10 @@
     <text class="t" x="90" y="296" text-anchor="middle">Legacy system</text>
     <text class="t-sub" x="90" y="314" text-anchor="middle">existing data</text>
 
-    <!-- Connected systems -->
-    <rect class="box box-ghost" x="490" y="270" width="170" height="60" rx="6"></rect>
-    <text class="t" x="575" y="305" text-anchor="middle">Connected systems</text>
+    <!-- Consumers -->
+    <rect class="box" x="490" y="270" width="170" height="60" rx="6"></rect>
+    <text class="t" x="575" y="296" text-anchor="middle">Consumer services</text>
+    <text class="t-sub" x="575" y="314" text-anchor="middle">process events</text>
 
     <!-- Edges -->
     <path class="edge" d="M160 50 H226" marker-end="url(#scers-arrow)"></path>
@@ -61,7 +62,7 @@
     <text class="t-label" x="488" y="95" text-anchor="middle">tokens</text>
     <path class="edge" d="M430 172 H486" marker-start="url(#scers-arrow)" marker-end="url(#scers-arrow)"></path>
     <path class="edge" d="M330 204 V266" marker-end="url(#scers-arrow)"></path>
-    <path class="edge" d="M575 204 V266" marker-start="url(#scers-arrow)" marker-end="url(#scers-arrow)"></path>
+    <path class="edge" d="M575 204 V266" marker-end="url(#scers-arrow)"></path>
     <path class="edge edge-accent" d="M160 300 H226" marker-end="url(#scers-arrow)"></path>
     <text class="t-label" x="193" y="258" text-anchor="middle">migrate +</text>
     <text class="t-label" x="193" y="272" text-anchor="middle">reconcile</text>
