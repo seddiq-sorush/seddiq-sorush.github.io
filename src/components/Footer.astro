@@ -1,6 +1,6 @@
 ---
 import Icon from '~/components/Icon.astro';
-import { profile, site } from '~/content/profile';
+import { profile } from '~/content/profile';
 
 const social = [
   { href: profile.links.linkedin, label: 'LinkedIn', icon: 'brand-linkedin' },
@@ -40,7 +40,7 @@ const year = new Date().getFullYear();
         }
       </ul>
       <p class="fine mono">
-        © {year} {profile.name} · Built with Astro · <a href={site.sourceUrl}>Source on GitHub</a>
+        © {year} {profile.name}
       </p>
     </div>
   </div>
@@ -87,8 +87,5 @@ const year = new Date().getFullYear();
   .fine {
     font-size: var(--step--2);
     color: var(--ink-3);
-  }
-  .fine a {
-    color: inherit;
   }
 </style>

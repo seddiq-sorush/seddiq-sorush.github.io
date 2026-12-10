@@ -60,5 +60,4 @@ export const site = {
   url: 'https://seddiq-sorush.github.io',
   title: `${profile.name} — ${profile.role}`,
   description: `${profile.role} (${profile.yearsExperience} years) building and modernizing the systems people depend on — e-commerce platforms serving millions, healthcare records, national identity systems, and public-sector modernization. ${profile.location}.`,
-  sourceUrl: 'https://github.com/seddiq-sorush/seddiq-sorush.github.io',
 } as const;
