@@ -28,6 +28,8 @@ export const profile = {
 
   email: 'seddiq.sorush.contact@gmail.com',
   resumePdf: '/resume.pdf',
+  /** Filename used when the PDF is downloaded. */
+  resumeFileName: 'Seddiq-Sorush-Resume.pdf',
 
   links: {
     linkedin: 'https://www.linkedin.com/in/seddiqsorush',

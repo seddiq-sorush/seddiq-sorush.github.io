@@ -17,7 +17,7 @@ const items: Item[] = [
   { group: 'Go to', label: 'Now & teaching', action: 'href:/#now' },
   { group: 'Go to', label: 'Writing', action: 'href:/blog' },
   ...work.map((w) => ({ group: 'Case studies', label: w.data.title, hint: w.data.org, action: `href:/work/${w.id}` })),
-  { group: 'Actions', label: 'Download résumé (PDF)', action: `href:${profile.resumePdf}` },
+  { group: 'Actions', label: 'Download résumé (PDF)', action: 'download-resume' },
   { group: 'Actions', label: 'View résumé', action: 'href:/resume' },
   { group: 'Actions', label: 'Copy email address', hint: profile.email, action: 'copy-email' },
   { group: 'Actions', label: 'Toggle dark mode', action: 'toggle-theme' },
@@ -26,7 +26,14 @@ const items: Item[] = [
 ];
 ---
 
-<dialog id="cmdk" class="cmdk" aria-label="Command palette" data-email={profile.email}>
+<dialog
+  id="cmdk"
+  class="cmdk"
+  aria-label="Command palette"
+  data-email={profile.email}
+  data-resume={profile.resumePdf}
+  data-resume-name={profile.resumeFileName}
+>
   <div class="field">
     <span class="prompt mono" aria-hidden="true">›</span>
     <input

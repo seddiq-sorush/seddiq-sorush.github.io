@@ -48,6 +48,11 @@ async function run(option: HTMLLIElement) {
     } catch {
       location.href = `mailto:${email}`;
     }
+  } else if (action === 'download-resume') {
+    const a = document.createElement('a');
+    a.href = dialog.dataset.resume!;
+    a.download = dialog.dataset.resumeName!;
+    a.click();
   } else if (action === 'toggle-theme') {
     document.dispatchEvent(new CustomEvent('theme:toggle'));
   }

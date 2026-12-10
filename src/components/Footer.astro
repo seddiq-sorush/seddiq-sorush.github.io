@@ -20,7 +20,7 @@ const year = new Date().getFullYear();
         <a class="email mono" href={`mailto:${profile.email}`}>{profile.email}</a>
       </div>
       <div class="row">
-        <a class="btn btn-sm" href={profile.resumePdf}>
+        <a class="btn btn-sm" href={profile.resumePdf} download={profile.resumeFileName}>
           <Icon name="download" size={16} />
           Résumé (PDF)
         </a>

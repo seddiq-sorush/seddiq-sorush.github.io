@@ -23,7 +23,7 @@ const typeNote = (t: string) => (t === 'contract' ? ' (Contract)' : '');
   description={`Résumé of ${profile.name}, ${profile.role}: ${profile.specialty.toLowerCase()}, ${profile.yearsExperience} years.`}
 >
   <div class="container toolbar no-print">
-    <a class="btn btn-primary" href={profile.resumePdf}>
+    <a class="btn btn-primary" href={profile.resumePdf} download={profile.resumeFileName}>
       <Icon name="download" size={16} />
       Download PDF
     </a>

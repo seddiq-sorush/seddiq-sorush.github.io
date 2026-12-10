@@ -51,7 +51,7 @@ const links = [
       <ul role="list">
         {links.map((l) => <li><a href={l.href} data-close-sheet>{l.label}</a></li>)}
         <li><a href="/resume" data-close-sheet>Résumé</a></li>
-        <li><a href={profile.resumePdf} data-close-sheet>Résumé (PDF)</a></li>
+        <li><a href={profile.resumePdf} download={profile.resumeFileName} data-close-sheet>Download résumé (PDF)</a></li>
       </ul>
     </nav>
   </div>

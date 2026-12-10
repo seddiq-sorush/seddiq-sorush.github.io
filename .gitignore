@@ -6,3 +6,5 @@ dist
 PORTFOLIO_BRIEF.md
 resume-generated.pdf
 .lighthouseci
+# Office lock files
+~$*
