@@ -36,6 +36,7 @@ jobs:
           args: >-
             --offline
             --root-dir ${{ github.workspace }}/dist
+            --index-files index.html
             --include-fragments
             --no-progress
             'dist/**/*.html'
