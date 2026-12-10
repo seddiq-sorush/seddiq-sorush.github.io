@@ -13,6 +13,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "resume:pdf": "node scripts/resume-pdf.mjs",
+    "og:image": "node --experimental-strip-types --no-warnings scripts/og-image.mjs",
     "format": "prettier -w ."
   },
   "dependencies": {

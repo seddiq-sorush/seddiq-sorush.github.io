@@ -6,9 +6,27 @@ import SelectedWork from '~/components/home/SelectedWork.astro';
 import Timeline from '~/components/home/Timeline.astro';
 import Skills from '~/components/home/Skills.astro';
 import Now from '~/components/home/Now.astro';
+import { profile, site } from '~/content/profile';
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${site.url}/#person`,
+  name: profile.name,
+  jobTitle: profile.role,
+  description: profile.positioning,
+  url: site.url,
+  image: `${site.url}/og.png`,
+  email: `mailto:${profile.email}`,
+  address: { '@type': 'PostalAddress', addressRegion: 'CA', addressCountry: 'US', description: profile.location },
+  sameAs: [profile.links.linkedin, profile.links.github, profile.links.x, profile.links.youtube],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: profile.education.school },
+  knowsAbout: ['Software architecture', 'Distributed systems', 'Full-stack development', 'Java', 'TypeScript', 'C#', '.NET', 'Python', 'React', 'Apache Kafka', 'PostgreSQL', 'OAuth 2.0'],
+};
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: profile.name, url: site.url, author: { '@id': `${site.url}/#person` } };
 ---
 
-<BaseLayout ogType="profile">
+<BaseLayout ogType="profile" jsonLd={[person, website]}>
   <Hero />
   <ImpactStrip />
   <SelectedWork />

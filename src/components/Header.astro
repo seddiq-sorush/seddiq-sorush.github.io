@@ -13,7 +13,7 @@ const links = [
 
 <header class="site-header" data-site-header>
   <div class="container bar">
-    <a href="/" class="brand" aria-label={`${profile.name}, home`}>
+    <a href="/" class="brand">
       <span class="monogram mono" aria-hidden="true">{profile.initials}</span>
       <span class="brand-name">{profile.name}</span>
     </a>
@@ -29,6 +29,9 @@ const links = [
         <Icon name="file-text" size={16} />
         Résumé
       </a>
+      <button class="icon-btn kbd-btn mono" type="button" data-open-palette aria-label="Open command palette" title="Command palette (⌘K)">
+        <Icon name="command" size={14} /><span aria-hidden="true">K</span>
+      </button>
       <ThemeToggle />
       <button class="icon-btn menu-btn" type="button" popovertarget="nav-sheet" aria-label="Open menu">
         <Icon name="menu" />
@@ -133,9 +136,17 @@ const links = [
   .menu-btn {
     display: none;
   }
+  .kbd-btn {
+    width: auto;
+    gap: 2px;
+    padding-inline: var(--space-2);
+    border-color: var(--line);
+    font-size: var(--step--2);
+  }
 
   @media (max-width: 47.99rem) {
-    .nav-desktop {
+    .nav-desktop,
+    .kbd-btn {
       display: none;
     }
     .actions {
