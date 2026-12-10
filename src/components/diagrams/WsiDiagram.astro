@@ -1,11 +1,12 @@
 <figure class="diagram">
-  <svg viewBox="0 0 680 380" role="img" aria-labelledby="wsi-d-title wsi-d-desc">
-    <title id="wsi-d-title">Williams-Sonoma micro-frontend platform — simplified</title>
+  <svg viewBox="0 0 680 410" role="img" aria-labelledby="wsi-d-title wsi-d-desc">
+    <title id="wsi-d-title">Wedding Registry micro-frontend at Williams-Sonoma — simplified</title>
     <desc id="wsi-d-desc">
-      Shoppers reach the e-commerce site, where a micro-frontend platform composes independently deployed front ends
-      such as Wedding Registry, Buy Online / Pickup In Store, and mobile conversion features. Each is built in React,
-      Vue or LitElement, calls Java and Spring services, and ships through its own Jenkins, Docker and Kubernetes
-      pipeline.
+      Shoppers reach the storefront, which is composed of micro-frontends. Wedding Registry, built by my team, is a
+      separate Express app with server-side rendering and features behind flags, alongside the existing micro-frontends.
+      Modules share some data through a global state and keep the rest local. Microservices run in Docker on Kubernetes.
+      Changes move through dev, UAT, a pre-production test stage and production in two-week sprints, gated by SonarQube
+      and automated tests.
     </desc>
     <defs>
       <marker id="wsi-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -13,43 +14,52 @@
       </marker>
     </defs>
 
+    <!-- Shoppers -->
     <rect class="box box-ghost" x="240" y="14" width="200" height="44" rx="6"></rect>
     <text class="t" x="340" y="41" text-anchor="middle">Shoppers · web &amp; mobile</text>
 
-    <rect class="box box-accent" x="80" y="96" width="520" height="56" rx="6"></rect>
-    <text class="t" x="340" y="120" text-anchor="middle">Micro-frontend platform</text>
-    <text class="t-sub" x="340" y="138" text-anchor="middle">composes independently built and deployed front ends</text>
+    <!-- Registry (ours) -->
+    <rect class="box box-accent" x="40" y="94" width="280" height="72" rx="6"></rect>
+    <text class="t" x="180" y="118" text-anchor="middle">Wedding Registry micro-frontend</text>
+    <text class="t-sub" x="180" y="137" text-anchor="middle">Express app · server-side rendering</text>
+    <text class="t-sub" x="180" y="154" text-anchor="middle">features behind flags · my team</text>
 
-    <rect class="box" x="20" y="194" width="200" height="60" rx="6"></rect>
-    <text class="t" x="120" y="220" text-anchor="middle">Wedding Registry</text>
-    <text class="t-sub" x="120" y="238" text-anchor="middle">team-owned</text>
+    <!-- Existing MFEs -->
+    <rect class="box box-ghost" x="360" y="94" width="280" height="72" rx="6"></rect>
+    <text class="t" x="500" y="126" text-anchor="middle">Existing micro-frontends</text>
+    <text class="t-sub" x="500" y="145" text-anchor="middle">other modules · other teams</text>
 
-    <rect class="box" x="240" y="194" width="200" height="60" rx="6"></rect>
-    <text class="t" x="340" y="220" text-anchor="middle">Buy Online / Pickup</text>
-    <text class="t-sub" x="340" y="238" text-anchor="middle">In Store · team-owned</text>
+    <!-- Shared state -->
+    <rect class="box" x="230" y="196" width="220" height="40" rx="6"></rect>
+    <text class="t-sub" x="340" y="221" text-anchor="middle">shared global state · rest kept local</text>
 
-    <rect class="box" x="460" y="194" width="200" height="60" rx="6"></rect>
-    <text class="t" x="560" y="220" text-anchor="middle">Mobile conversion</text>
-    <text class="t-sub" x="560" y="238" text-anchor="middle">team-owned</text>
+    <!-- Services -->
+    <rect class="box" x="40" y="266" width="600" height="48" rx="6"></rect>
+    <text class="t" x="340" y="288" text-anchor="middle">Microservices</text>
+    <text class="t-sub" x="340" y="305" text-anchor="middle">each in Docker on Kubernetes · Java / Spring</text>
 
-    <rect class="box" x="20" y="306" width="300" height="56" rx="6"></rect>
-    <text class="t" x="170" y="330" text-anchor="middle">CI/CD pipeline</text>
-    <text class="t-sub" x="170" y="348" text-anchor="middle">Jenkins → Docker → Kubernetes</text>
+    <!-- Release path -->
+    <text class="t-label" x="40" y="346">Release path · two-week sprints · SonarQube + tests gate each step</text>
+    <rect class="box" x="40" y="356" width="120" height="36" rx="6"></rect>
+    <text class="t-sub" x="100" y="379" text-anchor="middle">dev</text>
+    <rect class="box" x="200" y="356" width="120" height="36" rx="6"></rect>
+    <text class="t-sub" x="260" y="379" text-anchor="middle">UAT</text>
+    <rect class="box" x="360" y="356" width="120" height="36" rx="6"></rect>
+    <text class="t-sub" x="420" y="379" text-anchor="middle">pre-prod test</text>
+    <rect class="box box-accent" x="520" y="356" width="120" height="36" rx="6"></rect>
+    <text class="t-sub" x="580" y="379" text-anchor="middle">production</text>
 
-    <rect class="box" x="360" y="306" width="300" height="56" rx="6"></rect>
-    <text class="t" x="510" y="330" text-anchor="middle">Platform services</text>
-    <text class="t-sub" x="510" y="348" text-anchor="middle">Java · Spring</text>
-
-    <path class="edge" d="M340 58 V92" marker-end="url(#wsi-arrow)"></path>
-    <path class="edge" d="M120 152 V190" marker-end="url(#wsi-arrow)"></path>
-    <path class="edge" d="M340 152 V190" marker-end="url(#wsi-arrow)"></path>
-    <path class="edge" d="M560 152 V190" marker-end="url(#wsi-arrow)"></path>
-    <path class="edge edge-dash edge-accent" d="M170 306 V280 H120 V258" marker-end="url(#wsi-arrow)"></path>
-    <path class="edge edge-dash edge-accent" d="M170 280 H340 V258" marker-end="url(#wsi-arrow)"></path>
-    <text class="t-label" x="226" y="294">deploy independently</text>
-    <path class="edge" d="M560 254 V302" marker-end="url(#wsi-arrow)"></path>
-    <path class="edge" d="M380 254 V270 H520 V302" marker-end="url(#wsi-arrow)"></path>
-    <text class="t-label" x="575" y="284">APIs</text>
+    <!-- Edges -->
+    <path class="edge" d="M300 58 V74 H180 V90" marker-end="url(#wsi-arrow)"></path>
+    <path class="edge" d="M380 58 V74 H500 V90" marker-end="url(#wsi-arrow)"></path>
+    <path class="edge edge-dash" d="M230 166 V192" marker-end="url(#wsi-arrow)"></path>
+    <path class="edge edge-dash" d="M450 166 V192" marker-end="url(#wsi-arrow)"></path>
+    <path class="edge" d="M110 166 V262" marker-end="url(#wsi-arrow)"></path>
+    <path class="edge" d="M570 166 V262" marker-end="url(#wsi-arrow)"></path>
+    <text class="t-label" x="118" y="246">APIs</text>
+    <path class="edge edge-accent" d="M160 374 H196" marker-end="url(#wsi-arrow)"></path>
+    <path class="edge edge-accent" d="M320 374 H356" marker-end="url(#wsi-arrow)"></path>
+    <path class="edge edge-accent" d="M480 374 H516" marker-end="url(#wsi-arrow)"></path>
   </svg>
-  <figcaption>Simplified. Shows the features named on my résumé, not the full platform.</figcaption>
+  <figcaption>Simplified. Highlighted: what my team built. Dashed: modules that already existed.</figcaption>
 </figure>

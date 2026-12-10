@@ -1,54 +1,54 @@
 ---
-title: A micro-frontend platform for high-traffic e-commerce
+title: Wedding Registry as a micro-frontend at e-commerce scale
 org: Williams-Sonoma
 role: Lead Software Engineer · team of 5
 period: 2021 – 2023
-summary: Letting teams build and deploy independently on an e-commerce platform serving millions, and shipping Wedding Registry and Buy Online / Pickup In Store on it.
-stack: [Java, Spring, React, Vue, LitElement, Jenkins, Docker, Kubernetes]
+summary: Building Wedding Registry as a new, server-rendered micro-frontend, shipped behind feature flags, on an e-commerce platform serving millions.
+stack: [Node.js, Express, React, Vue, LitElement, Java, Spring, Webpack, Docker, Kubernetes, Jenkins]
 order: 2
 ---
 
 import WsiDiagram from '~/components/diagrams/WsiDiagram.astro';
-import Todo from '~/components/Todo.astro';
 
 ## Context
 
-Williams-Sonoma runs a high-traffic e-commerce platform serving millions of customers across its brands. Many teams ship to the same storefront, and when they all depend on one front end and one release train, a change in one area can block, or break, everyone else.
+Williams-Sonoma runs a high-traffic e-commerce platform serving millions of customers across its brands. Other parts of the storefront were already built as micro-frontends: separately built and deployed front ends, each backed by its own services.
+
+Wedding Registry needed to join that platform as a new micro-frontend. It had to look and behave like the rest of the site, perform well on a busy storefront, and ship without putting the existing modules at risk.
 
 ## My role
 
-I was a Lead Software Engineer leading a team of five, on-site and offshore. My team built and scaled customer-facing features, including Wedding Registry, Buy Online / Pickup In Store, and mobile conversion improvements. I architected the micro-frontend platform those features ran on, owned the CI/CD pipeline and container orchestration, set the code-review and testing standards, and mentored the engineers on the team.
+I was a Lead Software Engineer leading a team of five, on-site and offshore. We built Wedding Registry as a new micro-frontend on the existing architecture, and also delivered Buy Online / Pickup In Store and mobile conversion features. I set the team's code-review and testing standards and mentored the engineers on it.
 
 ## Constraints
 
+- **Fit an existing architecture.** The micro-frontend platform already existed. The job was to build a new module that followed its conventions, not to reinvent them.
 - **Traffic and revenue.** Defects on a storefront serving millions show up as lost sales, so reliability mattered more than speed.
-- **Many teams, one site.** Teams needed to build and release on their own schedules without stepping on each other.
-- **Mixed front-end stacks.** React, Vue and LitElement were all in use, so the platform couldn't assume one framework.
+- **Safe releases.** New functionality had to reach production without disrupting modules other teams owned.
 - **A distributed team.** On-site and offshore engineers working across time zones.
 
 ## Architecture
 
 <WsiDiagram />
 
-The micro-frontend platform composes independently built and deployed front ends into one storefront. Each feature area is owned by a team, ships through the containerized CI/CD pipeline (Jenkins, Docker, Kubernetes), and calls Java and Spring services behind it. <Todo>how front ends are composed (build-time, server-side, or client-side), and how shared UI and state are handled</Todo>
+The registry micro-frontend is a separate Express app that renders pages on the server, along with other performance optimizations, and is deployed independently of the other modules. Each backing microservice runs in its own Docker container on Kubernetes. Data that several modules need lives in a shared global state; everything else stays local to the registry. Webpack bundles and code-splits the front end using standard optimization techniques, so each page loads only what it needs.
 
 ## Key decisions and trade-offs
 
-**Independent deployability over a single release train.** Splitting the front end means a team can ship Wedding Registry without waiting on, or risking, another team's release. The cost is real: more deployable units to maintain, and discipline needed to keep a consistent look and avoid shipping duplicate code to shoppers. <Todo>how you kept bundle size and UI consistency under control</Todo>
+**Building inside the platform, not around it.** Following the existing micro-frontend conventions meant Wedding Registry could be built, tested and deployed on its own schedule while still feeling like one site to shoppers. The trade-off is accepting the platform's constraints instead of choosing everything ourselves.
 
-**Framework-agnostic boundaries.** Because React, Vue and LitElement all coexisted, the boundaries between front ends had to be framework-neutral. <Todo>what the contract between micro-frontends was (web components, events, shared APIs?)</Todo>
+**Server-side rendering in its own Express app.** Rendering on the server gives shoppers a fast first page on a heavy storefront. The cost is running and scaling another server-side service, rather than shipping static assets alone.
 
-**One owned pipeline, containerized end to end.** Owning CI/CD with Jenkins, Docker and Kubernetes gave every front end the same path to production, with the same quality gates in front of it.
+**Feature flags for releases.** Many features were built behind flags, so they could be deployed dark, enabled when ready, and switched off quickly if something went wrong, without a redeploy.
 
-**Standards as a reliability tool.** Testing, observability and code-review standards were how we cut production defects, not just process for its own sake.
+**Shared state kept small.** Only data that genuinely crosses module boundaries goes in global state; the rest stays local. That keeps modules decoupled, at the cost of deciding deliberately where each piece of state belongs.
 
 ## Results
 
-- A micro-frontend platform that let teams build and deploy independently.
-- Shipped Wedding Registry, Buy Online / Pickup In Store, and mobile conversion features on a platform serving millions.
-- Improved deploy reliability and reduced production defects. <Todo>metric: deploy frequency, lead time, or defect reduction, if you can share one</Todo>
-- Mentored engineers across a distributed team.
+- Wedding Registry shipped as a new micro-frontend on a platform serving millions, along with Buy Online / Pickup In Store and mobile conversion features.
+- A predictable release cadence: two-week sprints, with every change promoted through dev, UAT and a final pre-production test stage before production, gated by SonarQube quality checks and automated test suites.
+- Features could be turned on or off with flags, reducing release risk on a high-traffic storefront.
 
 ## Stack
 
-Java · Spring · React · Vue · LitElement · TypeScript · Jenkins · Docker · Kubernetes
+Node.js · Express (server-side rendering) · React · Vue · LitElement · Webpack · Java · Spring · Docker · Kubernetes · Jenkins · SonarQube

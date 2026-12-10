@@ -37,10 +37,10 @@
   location: San Francisco Bay Area
   start: '2021-10'
   end: '2023-07'
-  summary: Led a team of 5 on a high-traffic e-commerce platform serving millions; architected its micro-frontend platform.
+  summary: Led a team of 5 on a high-traffic e-commerce platform serving millions; built Wedding Registry as a new micro-frontend.
   highlights:
     - Led a team of 5 (on-site and offshore) building secure, scalable full-stack features for a high-traffic e-commerce platform serving millions and its sub-brands — including Wedding Registry, Buy Online / Pickup In Store, and mobile conversion features.
-    - Architected a micro-frontend platform that let teams build and deploy independently; owned CI/CD and container orchestration (Jenkins, Docker, Kubernetes).
+    - Built Wedding Registry as a new micro-frontend on the platform's existing micro-frontend architecture — a separately deployed, server-side-rendered Express app with features behind flags; owned CI/CD and container orchestration (Jenkins, Docker, Kubernetes).
     - Improved reliability and cut production defects through testing, observability, and code-review standards; mentored engineers across the team.
   stack: [Java, Spring, React, Vue, TypeScript, LitElement, Jenkins, Docker, Kubernetes]
   caseStudy: williams-sonoma-micro-frontends
