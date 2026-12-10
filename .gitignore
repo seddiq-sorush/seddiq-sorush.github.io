@@ -5,3 +5,4 @@ dist
 .env
 PORTFOLIO_BRIEF.md
 resume-generated.pdf
+.lighthouseci

@@ -1,0 +1,6 @@
+# Sites that block automated requests (LinkedIn answers 999, X requires JS).
+^https://(www\.)?linkedin\.com/
+^https://(www\.)?x\.com/
+^https://twitter\.com/
+# Our own absolute URLs (canonical/OG tags) point at the deployed site, checked as local files instead.
+^https://seddiq-sorush\.github\.io/

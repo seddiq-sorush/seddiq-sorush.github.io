@@ -1,0 +1,32 @@
+name: External link check
+
+# Weekly, separate from deploys: a third-party site being down should never block a release.
+on:
+  schedule:
+    - cron: '0 14 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Check all links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --root-dir ${{ github.workspace }}/dist
+            --no-progress
+            --max-retries 3
+            --accept 200..=299,403,429
+            'dist/**/*.html'
+          fail: true
