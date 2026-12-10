@@ -1,0 +1,287 @@
+---
+/**
+ * Résumé rendered from the same data as the home page. Single column,
+ * semantic headings, plain text: ATS-friendly. Print → Save as PDF gives a
+ * clean 1–2 page document (see @media print below).
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Icon from '~/components/Icon.astro';
+import { profile, site } from '~/content/profile';
+import { resumeSkills } from '~/content/skills';
+import { formatRange } from '~/lib/format';
+
+const roles = (await getCollection('experience', ({ data }) => data.onResume)).sort((a, b) =>
+  b.data.start.localeCompare(a.data.start),
+);
+const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '');
+const typeNote = (t: string) => (t === 'contract' ? ' (Contract)' : '');
+---
+
+<BaseLayout
+  title="Résumé"
+  description={`Résumé of ${profile.name}, ${profile.role}: ${profile.specialty.toLowerCase()}, ${profile.yearsExperience} years.`}
+>
+  <div class="container toolbar no-print">
+    <a class="btn btn-primary" href={profile.resumePdf} download={profile.resumeFileName}>
+      <Icon name="download" size={16} />
+      Download PDF
+    </a>
+    <button class="btn" type="button" onclick="window.print()">
+      <Icon name="file-text" size={16} />
+      Print this page
+    </button>
+  </div>
+
+  <article class="container resume">
+    <header class="r-head">
+      <h1>{profile.name}</h1>
+      <p class="r-title">{profile.role} · {profile.specialty} · {profile.yearsExperience} Years</p>
+      <p class="r-contact">
+        <span>{profile.location} · Open to remote</span>
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        <a href={profile.links.linkedin}>{strip(profile.links.linkedin)}</a>
+        <a href={site.url}>{strip(site.url)}</a>
+      </p>
+      <p class="r-auth">{profile.workAuthorization}</p>
+    </header>
+
+    <section aria-labelledby="r-summary">
+      <h2 id="r-summary">Summary</h2>
+      <p>{profile.resumeSummary}</p>
+    </section>
+
+    <section aria-labelledby="r-exp">
+      <h2 id="r-exp">Experience</h2>
+      {
+        roles.map((r) => (
+          <article class="role">
+            <header class="role-head">
+              <h3>
+                {r.data.title} · <span class="org">{r.data.org}</span>
+                {typeNote(r.data.employmentType)}
+              </h3>
+              <p class="dates">{formatRange(r.data.start, r.data.end)}</p>
+            </header>
+            {r.data.location && <p class="loc">{r.data.location}</p>}
+            <ul>
+              {r.data.highlights.map((h) => (
+                <li>{h}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </section>
+
+    <section aria-labelledby="r-skills">
+      <h2 id="r-skills">Skills</h2>
+      <dl class="skills">
+        {
+          resumeSkills.map((g) => (
+            <div>
+              <dt>{g.name}:</dt> <dd>{g.items}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section aria-labelledby="r-edu">
+      <h2 id="r-edu">Education, Teaching &amp; Certifications</h2>
+      <ul class="plain">
+        <li><strong>{profile.education.degree}</strong>, {profile.education.school} ({profile.education.years})</li>
+        <li>
+          <strong>{profile.teaching.title}</strong>, {profile.teaching.org} ({profile.teaching.since} – Present)
+        </li>
+        {
+          profile.certifications.map((c) => (
+            <li>
+              <strong>{c.issuer} {c.name}</strong> ({c.year})
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding-top: var(--space-7);
+    max-width: calc(52rem + 2 * var(--gutter));
+  }
+  .resume {
+    max-width: calc(52rem + 2 * var(--gutter));
+    padding-block: var(--space-6) var(--section-gap);
+    color: var(--ink);
+  }
+  .resume > * + * {
+    margin-top: var(--space-6);
+  }
+  .r-head {
+    display: grid;
+    gap: var(--space-2);
+    padding-bottom: var(--space-5);
+    border-bottom: 2px solid var(--ink);
+  }
+  h1 {
+    font-size: var(--step-3);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-tight);
+  }
+  .r-title {
+    font-weight: 550;
+    color: var(--accent);
+  }
+  .r-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .r-auth {
+    font-size: var(--step--1);
+    font-style: italic;
+    color: var(--ink-3);
+  }
+  h2 {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    padding-bottom: var(--space-2);
+    margin-bottom: var(--space-4);
+    border-bottom: 1px solid var(--line-strong);
+  }
+  section p,
+  li {
+    color: var(--ink-2);
+  }
+  .role + .role {
+    margin-top: var(--space-5);
+  }
+  .role-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--space-4);
+  }
+  h3 {
+    font-size: var(--step-0);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .org {
+    color: var(--accent);
+  }
+  .dates,
+  .loc {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--ink-3);
+  }
+  .role ul {
+    margin-top: var(--space-2);
+    padding-left: 1.2em;
+    display: grid;
+    gap: var(--space-1);
+  }
+  .skills {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .skills dt {
+    display: inline;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .skills dd {
+    display: inline;
+    color: var(--ink-2);
+  }
+  .plain {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .plain strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* ---------- Print: plain, black-on-white, 1–2 pages ---------- */
+  @media print {
+    @page {
+      size: letter;
+      margin: 0.5in 0.6in;
+    }
+    :global(html) {
+      font-size: 9.5pt;
+    }
+    :global(body) {
+      background: #fff !important;
+      color: #000 !important;
+    }
+    .resume {
+      max-width: none;
+      padding: 0;
+      --ink: #000;
+      --ink-2: #111;
+      --ink-3: #444;
+      --accent: #1f3a5f;
+      --line-strong: #1f3a5f;
+    }
+    .resume > * + * {
+      margin-top: 0.9rem;
+    }
+    h1 {
+      font-size: 20pt;
+      text-align: center;
+      letter-spacing: 0; /* tight tracking makes PDF text extraction drop the space */
+    }
+    .r-head {
+      text-align: center;
+      justify-items: center;
+      border-bottom: 0;
+      padding-bottom: 0;
+      gap: 0.15rem;
+    }
+    .r-contact {
+      justify-content: center;
+    }
+    h2 {
+      font-size: 9.5pt;
+      margin-bottom: 0.4rem;
+      padding-bottom: 0.15rem;
+      color: var(--accent);
+    }
+    h3 {
+      font-size: 10pt;
+    }
+    .role {
+      break-inside: avoid;
+    }
+    .role + .role {
+      margin-top: 0.55rem;
+    }
+    .loc {
+      display: none;
+    }
+    .role ul {
+      margin-top: 0.15rem;
+      gap: 0.1rem;
+    }
+    a {
+      color: inherit !important;
+      text-decoration: none !important;
+    }
+  }
+</style>

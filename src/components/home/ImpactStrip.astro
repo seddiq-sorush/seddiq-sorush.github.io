@@ -1,0 +1,131 @@
+---
+/**
+ * Impact ticker. Only numbers that appear on the résumé.
+ * Numbers render final in HTML (readable without JS); if the strip starts
+ * off-screen, they count up once (≤600ms) when scrolled into view.
+ */
+const stats = [
+  { value: 10, suffix: '+', label: 'years shipping production software' },
+  { value: null, text: 'Millions', label: 'served by the Williams-Sonoma e-commerce platform I led a team on' },
+  { value: 10000, suffix: '+', label: 'daily users of a national passport system I helped build' },
+  { value: 10, suffix: '', label: 'engineers in the largest team I’ve led' },
+];
+const fmt = (n: number) => n.toLocaleString('en-US');
+---
+
+<section class="impact" aria-label="Impact at a glance">
+  <div class="container">
+    <dl class="stats">
+      {
+        stats.map((s) => (
+          <div class="stat">
+            <dt class="label">{s.label}</dt>
+            <dd class="value mono">
+              {s.value === null ? (
+                s.text
+              ) : (
+                <><span data-count={s.value}>{fmt(s.value)}</span>{s.suffix}</>
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .impact {
+    border-block: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    padding: var(--space-5) var(--space-4);
+    border-left: 1px solid var(--line);
+  }
+  .stat:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .stat:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .value {
+    font-size: var(--step-3);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .label {
+    font-size: var(--step--1);
+    color: var(--ink-3);
+    line-height: 1.4;
+    max-width: 24ch;
+  }
+  @media (min-width: 56rem) {
+    .stats {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .stat {
+      padding-block: var(--space-6);
+    }
+    .stat:nth-child(odd) {
+      border-left: 1px solid var(--line);
+      padding-left: var(--space-4);
+    }
+    .stat:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .stat:nth-child(n + 3) {
+      border-top: 0;
+    }
+  }
+</style>
+
+<script>
+  const els = document.querySelectorAll<HTMLElement>('[data-count]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const offscreen = (el: HTMLElement) => el.getBoundingClientRect().top > innerHeight;
+
+  if (!reduce && els.length && offscreen(els[0])) {
+    const run = (el: HTMLElement) => {
+      const target = Number(el.dataset.count);
+      const t0 = performance.now();
+      const dur = 600;
+      const tick = (t: number) => {
+        const p = Math.min(1, (t - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased).toLocaleString('en-US');
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            run(entry.target as HTMLElement);
+            io.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.6 },
+    );
+    // Off-screen, so resetting to 0 is never seen; counts up when it arrives.
+    els.forEach((el) => {
+      el.textContent = '0';
+      io.observe(el);
+    });
+  }
+</script>

@@ -1,0 +1,131 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from '~/components/Icon.astro';
+
+const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section class="section" id="work" aria-labelledby="work-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow"><span class="idx">01</span> / Selected work</p>
+      <h2 id="work-title">Systems I've built and led</h2>
+      <p>Three case studies: the problem, my role, the architecture, and what changed.</p>
+    </header>
+
+    <ol role="list" class="cards">
+      {
+        work.map((w, i) => (
+          <li>
+            <a class="card" href={`/work/${w.id}`}>
+              <span class="num mono" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span class="org mono">{w.data.org}</span>
+              <h3>{w.data.title}</h3>
+              <p class="summary">{w.data.summary}</p>
+              <p class="role mono">
+                {w.data.role} · {w.data.period}
+              </p>
+              <ul role="list" class="chips" aria-label="Stack">
+                {w.data.stack.slice(0, 5).map((t) => (
+                  <li class="chip">{t}</li>
+                ))}
+              </ul>
+              <span class="more">
+                Read case study <Icon name="arrow-right" size={16} />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .cards {
+    display: grid;
+    gap: var(--space-4);
+  }
+  @media (min-width: 64rem) {
+    .cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .cards > li {
+    display: flex;
+  }
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 100%;
+    padding: var(--space-5);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      border-color var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+  .card:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .card:hover {
+      transform: translateY(-2px);
+    }
+  }
+  .num {
+    position: absolute;
+    top: var(--space-5);
+    right: var(--space-5);
+    font-size: var(--step--2);
+    color: var(--ink-3);
+  }
+  .org {
+    font-size: var(--step--2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    padding-right: var(--space-6);
+  }
+  h3 {
+    font-size: var(--step-1);
+    letter-spacing: -0.02em;
+  }
+  .summary {
+    color: var(--ink-2);
+    font-size: var(--step--1);
+    line-height: 1.55;
+  }
+  .role {
+    font-size: var(--step--2);
+    color: var(--ink-3);
+  }
+  .chips {
+    margin-top: auto;
+    padding-top: var(--space-2);
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--step--1);
+    font-weight: 550;
+    color: var(--accent);
+  }
+  .more :global(svg) {
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .card:hover .more :global(svg) {
+    transform: translateX(3px);
+  }
+</style>

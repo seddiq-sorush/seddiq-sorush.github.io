@@ -1,0 +1,201 @@
+---
+/**
+ * ⌘K command palette. Options are server-rendered; the page only ships a tiny
+ * key listener, and the palette logic (src/lib/palette.ts) is fetched on first
+ * open. Accessible combobox + listbox pattern inside a native <dialog>.
+ */
+import { getCollection } from 'astro:content';
+import { profile } from '~/content/profile';
+
+const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+
+type Item = { group: string; label: string; hint?: string; action: string };
+const items: Item[] = [
+  { group: 'Go to', label: 'Selected work', action: 'href:/#work' },
+  { group: 'Go to', label: 'Experience', action: 'href:/#experience' },
+  { group: 'Go to', label: 'Skills', action: 'href:/#skills' },
+  { group: 'Go to', label: 'Now & teaching', action: 'href:/#now' },
+  { group: 'Go to', label: 'Writing', action: 'href:/blog' },
+  ...work.map((w) => ({ group: 'Case studies', label: w.data.title, hint: w.data.org, action: `href:/work/${w.id}` })),
+  { group: 'Actions', label: 'Download résumé (PDF)', action: 'download-resume' },
+  { group: 'Actions', label: 'View résumé', action: 'href:/resume' },
+  { group: 'Actions', label: 'Copy email address', hint: profile.email, action: 'copy-email' },
+  { group: 'Actions', label: 'Toggle dark mode', action: 'toggle-theme' },
+  { group: 'Elsewhere', label: 'LinkedIn', action: `href:${profile.links.linkedin}` },
+  { group: 'Elsewhere', label: 'GitHub', action: `href:${profile.links.github}` },
+];
+---
+
+<dialog
+  id="cmdk"
+  class="cmdk"
+  aria-label="Command palette"
+  data-email={profile.email}
+  data-resume={profile.resumePdf}
+  data-resume-name={profile.resumeFileName}
+>
+  <div class="field">
+    <span class="prompt mono" aria-hidden="true">›</span>
+    <input
+      type="text"
+      role="combobox"
+      aria-expanded="true"
+      aria-controls="cmdk-list"
+      aria-autocomplete="list"
+      aria-label="Type a command or search"
+      placeholder="Type a command or search…"
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <kbd class="mono">esc</kbd>
+  </div>
+  <ul id="cmdk-list" role="listbox" aria-label="Commands">
+    {
+      items.map((it, i) => (
+        <li id={`cmdk-${i}`} role="option" aria-selected="false" data-action={it.action} data-group={it.group}>
+          <span class="group mono">{it.group}</span>
+          <span class="label">{it.label}</span>
+          {it.hint && <span class="hint mono">{it.hint}</span>}
+        </li>
+      ))
+    }
+  </ul>
+  <p class="empty mono" hidden>No matches.</p>
+  <p class="status sr-only" role="status" aria-live="polite"></p>
+</dialog>
+
+<style>
+  .cmdk {
+    width: min(36rem, calc(100vw - 2rem));
+    max-height: min(28rem, 80dvh);
+    margin: 12vh auto auto;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow:
+      0 24px 64px rgb(0 0 0 / 0.18),
+      var(--shadow);
+    overflow: hidden;
+  }
+  .cmdk[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .cmdk::backdrop {
+    background: rgb(11 13 16 / 0.35);
+    backdrop-filter: blur(2px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cmdk[open] {
+      animation: cmdk-in var(--dur-fast) var(--ease-out);
+    }
+    @keyframes cmdk-in {
+      from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.99);
+      }
+    }
+  }
+  .field {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--line);
+  }
+  .prompt {
+    color: var(--accent);
+    font-size: var(--step-1);
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    font-size: var(--step-0);
+    padding-block: var(--space-2);
+  }
+  input:focus {
+    outline: none;
+  }
+  .field:focus-within {
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+  kbd {
+    font-size: var(--step--2);
+    color: var(--ink-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 0.15em 0.45em;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: var(--space-2);
+    overflow-y: auto;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr auto;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  li[aria-selected='true'] {
+    background: var(--accent-soft);
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+  li[hidden] {
+    display: none;
+  }
+  .group,
+  .hint {
+    font-size: var(--step--2);
+    color: var(--ink-3);
+  }
+  .label {
+    font-size: var(--step--1);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .empty {
+    padding: var(--space-5);
+    text-align: center;
+    font-size: var(--step--1);
+    color: var(--ink-3);
+  }
+  @media (max-width: 30rem) {
+    li {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .group,
+    .hint {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Tiny bootstrap: the palette logic is a separate chunk, fetched on first open.
+  let opened: Promise<typeof import('~/lib/palette')> | null = null;
+  const open = () => {
+    opened ??= import('~/lib/palette');
+    opened.then((m) => m.openPalette());
+  };
+  document.addEventListener('keydown', (e) => {
+    const typing = (e.target as HTMLElement).closest('input, textarea, [contenteditable]');
+    if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) {
+      e.preventDefault();
+      open();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('[data-open-palette]')) open();
+  });
+</script>

@@ -1,0 +1,56 @@
+---
+title: Modernizing a county retirement system
+org: Sacramento County (SCERS)
+role: Lead Software Engineer · team of 4
+period: 2024 – present
+summary: Rebuilding legacy pension applications into service-oriented web platforms, with data migration that reconciles to the record.
+stack: [React, TypeScript, Python, .NET Core, PostgreSQL, Kafka, Keycloak]
+order: 1
+---
+
+import ScersDiagram from '~/components/diagrams/ScersDiagram.astro';
+
+## Context
+
+The Sacramento County Employees' Retirement System (SCERS) runs the pension and benefits records for more than 100,000 members: active employees, retirees, deceased members and their beneficiaries. County staff use its applications every day, and the data they work with (member records, service history, benefits, and the internal workflow behind each retirement case) has to be right, because people's retirement income depends on it.
+
+Those applications were legacy software holding millions of records. The goal of the program is to rebuild them as service-oriented web platforms on a modern stack without losing or corrupting a single record along the way.
+
+## My role
+
+I'm the lead software engineer on a team of four. I own the architecture, the data models and the REST APIs, and I lead the team through design decisions, code review and engineering standards. I also write production code across the stack, and own delivery through deployment, observability and production support.
+
+## Constraints
+
+- **Accuracy over speed.** A migrated record that doesn't match the source is worse than no migration at all.
+- **Public-sector security and compliance.** Sensitive member and benefits data, strict access control, and auditability.
+- **High availability.** Staff rely on the systems daily, so changes have to land without disrupting their work.
+- **A small team.** Four engineers, so the architecture has to stay simple enough to own end to end.
+
+## Architecture
+
+<ScersDiagram />
+
+React and TypeScript front ends sit over .NET Core services that expose REST APIs, with Python handling data processing and reporting. PostgreSQL is the system of record. Sign-in and authorization go through Keycloak using OAuth 2.0 and OpenID Connect. Services communicate through events on Kafka: each service publishes to partitioned topics, and consumer services process the events independently.
+
+## Key decisions and trade-offs
+
+**Reconciliation as part of the migration, not an afterthought.** Every migration is checked against the source at three levels: comparing data rows between the legacy and new databases, spot-checking randomly sampled records field by field, and comparing the new Power BI dashboards against the legacy dashboards they replace, so the totals the business relies on must match too. That costs extra time on every run, but it turns "we think the data moved correctly" into something we can show.
+
+**Standard identity instead of custom auth.** Using Keycloak with OAuth 2.0 / OIDC puts authentication and role-based access on a well-understood standard. The trade-off is running and configuring another component, in exchange for not owning security-critical code.
+
+**Events between services.** Services publish events to Kafka instead of calling each other directly. Partitioned topics let consumers process events in parallel, and each service can change and deploy on its own schedule. The cost is operational: another platform to run, and eventual consistency to design for.
+
+**Two languages, each where it's strongest.** .NET Core is the main backend language: the web application backend, the microservices, and authentication. Python handles the data-heavy work: extracting and processing data, generating reports, splitting PDF reports, and data analysis. The cost is maintaining two toolchains; the benefit is using each language for the work it fits best.
+
+## Results
+
+The work is ongoing, so these are early results.
+
+- Most of the legacy data, millions of records, has been migrated, and the rest is in progress.
+- Reconciliation surfaced a large number of mismatched and missing required fields. The team traced each one back through the legacy applications and reports to recover the correct data instead of carrying the gaps forward.
+- Legacy applications are being rebuilt as service-oriented web platforms, with secure, standards-based access (OAuth 2.0 / OIDC) across the new platform.
+
+## Stack
+
+React · TypeScript · .NET Core / C# · Python · PostgreSQL · Apache Kafka · Keycloak (OAuth 2.0 / OIDC) · REST · CI/CD and observability tooling

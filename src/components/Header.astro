@@ -1,0 +1,242 @@
+---
+import Icon from '~/components/Icon.astro';
+import ThemeToggle from '~/components/ThemeToggle.astro';
+import { profile } from '~/content/profile';
+
+const links = [
+  { href: '/#work', label: 'Work' },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/#skills', label: 'Skills' },
+  { href: '/blog', label: 'Writing' },
+];
+---
+
+<header class="site-header" data-site-header>
+  <div class="container bar">
+    <a href="/" class="brand">
+      <span class="monogram mono" aria-hidden="true">{profile.initials}</span>
+      <span class="brand-name">{profile.name}</span>
+    </a>
+
+    <nav aria-label="Primary" class="nav-desktop">
+      <ul role="list">
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <a class="btn btn-primary btn-sm resume-btn" href="/resume">
+        <Icon name="file-text" size={16} />
+        Résumé
+      </a>
+      <button class="icon-btn kbd-btn mono" type="button" data-open-palette aria-label="Open command palette" title="Command palette (⌘K)">
+        <Icon name="command" size={14} /><span aria-hidden="true">K</span>
+      </button>
+      <ThemeToggle />
+      <button class="icon-btn menu-btn" type="button" popovertarget="nav-sheet" aria-label="Open menu">
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile sheet: native popover, no JS framework. -->
+  <div id="nav-sheet" popover class="sheet">
+    <div class="sheet-head">
+      <span class="eyebrow">Menu</span>
+      <button class="icon-btn" type="button" popovertarget="nav-sheet" popovertargetaction="hide" aria-label="Close menu">
+        <Icon name="x" />
+      </button>
+    </div>
+    <nav aria-label="Mobile">
+      <ul role="list">
+        {links.map((l) => <li><a href={l.href} data-close-sheet>{l.label}</a></li>)}
+        <li><a href="/resume" data-close-sheet>Résumé</a></li>
+        <li><a href={profile.resumePdf} download={profile.resumeFileName} data-close-sheet>Download résumé (PDF)</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-h);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(10px);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid transparent;
+    transition:
+      transform var(--dur) var(--ease-out),
+      border-color var(--dur) var(--ease-out);
+  }
+  .site-header[data-scrolled] {
+    border-bottom-color: var(--line);
+  }
+  .site-header[data-hidden] {
+    transform: translateY(-100%);
+  }
+  .site-header:focus-within {
+    transform: none;
+  }
+  .bar {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .monogram {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-sm);
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .brand-name {
+    font-size: var(--step--1);
+  }
+  .nav-desktop {
+    margin-left: auto;
+  }
+  .nav-desktop ul {
+    display: flex;
+    gap: var(--space-1);
+  }
+  .nav-desktop a {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+    color: var(--ink-2);
+    font-size: var(--step--1);
+    text-decoration: none;
+  }
+  .nav-desktop a:hover {
+    color: var(--ink);
+    background: var(--surface-2);
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .menu-btn {
+    display: none;
+  }
+  .kbd-btn {
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    gap: 2px;
+    padding-inline: var(--space-2);
+    border-color: var(--line);
+    font-size: var(--step--2);
+  }
+
+  @media (max-width: 47.99rem) {
+    .nav-desktop,
+    .kbd-btn {
+      display: none;
+    }
+    .actions {
+      margin-left: auto;
+    }
+    .menu-btn {
+      display: inline-grid;
+    }
+  }
+  @media (max-width: 23rem) {
+    .brand-name {
+      display: none;
+    }
+  }
+
+  .sheet {
+    inset: 0 0 auto auto;
+    width: min(20rem, 100vw);
+    height: 100dvh;
+    margin: 0;
+    padding: var(--space-4) var(--space-5);
+    border: 0;
+    border-left: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+  .sheet::backdrop {
+    background: rgb(0 0 0 / 0.3);
+  }
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-5);
+  }
+  .sheet a {
+    display: block;
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: var(--step-1);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet:popover-open {
+      animation: sheet-in var(--dur) var(--ease-out);
+    }
+    @keyframes sheet-in {
+      from {
+        transform: translateX(1.5rem);
+        opacity: 0;
+      }
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const sheet = document.getElementById('nav-sheet');
+
+  // Close the sheet when a link inside it is used.
+  sheet?.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('[data-close-sheet]')) sheet.hidePopover();
+  });
+
+  // Hide on scroll down, show on scroll up.
+  if (header) {
+    let lastY = scrollY;
+    let ticking = false;
+    const update = () => {
+      const y = scrollY;
+      header.toggleAttribute('data-scrolled', y > 8);
+      const goingDown = y > lastY;
+      header.toggleAttribute('data-hidden', goingDown && y > 240);
+      lastY = y;
+      ticking = false;
+    };
+    addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    update();
+  }
+</script>

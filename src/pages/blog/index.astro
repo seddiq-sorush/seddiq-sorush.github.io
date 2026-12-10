@@ -1,0 +1,85 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getPosts, postUrl } from '~/lib/posts';
+import { formatDate, readingMinutes } from '~/lib/format';
+
+const posts = await getPosts();
+---
+
+<BaseLayout title="Writing" description="Notes from hands-on engineering work by Seddiq Sorush.">
+  <section class="container section">
+    <header class="section-head">
+      <p class="eyebrow"><span class="idx">//</span> Writing</p>
+      <h1>Notes from hands-on engineering work</h1>
+    </header>
+
+    <ol role="list" class="posts">
+      {
+        posts.map((p) => (
+          <li>
+            <article class="post">
+              <time class="mono date" datetime={p.data.publishDate.toISOString()}>
+                {formatDate(p.data.publishDate)}
+              </time>
+              <div>
+                <h2>
+                  <a href={postUrl(p)}>{p.data.title}</a>
+                </h2>
+                <p>{p.data.excerpt}</p>
+                <p class="mono meta">
+                  {readingMinutes(p.body)} min read{p.data.category && ` · ${p.data.category}`}
+                </p>
+              </div>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 {
+    font-size: var(--step-3);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-tight);
+  }
+  .posts {
+    border-top: 1px solid var(--line);
+  }
+  .post {
+    display: grid;
+    gap: var(--space-2) var(--space-6);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--line);
+  }
+  @media (min-width: 48rem) {
+    .post {
+      grid-template-columns: 9rem 1fr;
+    }
+  }
+  .date,
+  .meta {
+    font-size: var(--step--1);
+    color: var(--ink-3);
+  }
+  h2 {
+    font-size: var(--step-1);
+    margin-bottom: var(--space-2);
+  }
+  h2 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  h2 a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  .post p:not(.meta) {
+    color: var(--ink-2);
+    max-width: var(--measure);
+  }
+  .meta {
+    margin-top: var(--space-2);
+  }
+</style>

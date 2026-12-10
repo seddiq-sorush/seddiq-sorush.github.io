@@ -1,0 +1,62 @@
+---
+import Icon from '~/components/Icon.astro';
+import { profile } from '~/content/profile';
+---
+
+<span class="copy-email">
+  <a class="btn" href={`mailto:${profile.email}`}>
+    <Icon name="mail" size={16} />
+    Email me
+  </a>
+  <button type="button" class="icon-btn" data-copy-email={profile.email} aria-label={`Copy email address ${profile.email}`}>
+    <Icon name="copy" size={16} class="i-copy" />
+    <Icon name="check" size={16} class="i-done" />
+  </button>
+  <span class="toast mono" role="status" aria-live="polite"></span>
+</span>
+
+<style>
+  .copy-email {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  .copy-email :global(.i-done) {
+    display: none;
+    color: var(--accent);
+  }
+  [data-copied] :global(.i-copy) {
+    display: none;
+  }
+  [data-copied] :global(.i-done) {
+    display: block;
+  }
+  .toast {
+    position: absolute;
+    left: 0;
+    top: calc(100% + var(--space-2));
+    font-size: var(--step--2);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+</style>
+
+<script>
+  document.addEventListener('click', async (e) => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>('[data-copy-email]');
+    if (!btn) return;
+    const toast = btn.parentElement?.querySelector('.toast');
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copyEmail!);
+      btn.setAttribute('data-copied', '');
+      if (toast) toast.textContent = 'Email copied';
+      setTimeout(() => {
+        btn.removeAttribute('data-copied');
+        if (toast) toast.textContent = '';
+      }, 2000);
+    } catch {
+      location.href = `mailto:${btn.dataset.copyEmail}`;
+    }
+  });
+</script>

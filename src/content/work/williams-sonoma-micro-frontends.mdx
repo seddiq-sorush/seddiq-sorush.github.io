@@ -1,0 +1,54 @@
+---
+title: Wedding Registry as a micro-frontend at e-commerce scale
+org: Williams-Sonoma
+role: Lead Software Engineer · team of 5
+period: 2021 – 2023
+summary: Building Wedding Registry as a new, server-rendered micro-frontend, shipped behind feature flags, on an e-commerce platform serving millions.
+stack: [Node.js, Express, React, Vue, LitElement, Java, Spring, Webpack, Docker, Kubernetes, Jenkins]
+order: 2
+---
+
+import WsiDiagram from '~/components/diagrams/WsiDiagram.astro';
+
+## Context
+
+Williams-Sonoma runs a high-traffic e-commerce platform serving millions of customers across its brands. Other parts of the storefront were already built as micro-frontends: separately built and deployed front ends, each backed by its own services.
+
+Wedding Registry needed to join that platform as a new micro-frontend. It had to look and behave like the rest of the site, perform well on a busy storefront, and ship without putting the existing modules at risk.
+
+## My role
+
+I was a Lead Software Engineer leading a team of five, on-site and offshore. We built Wedding Registry as a new micro-frontend on the existing architecture, and also delivered Buy Online / Pickup In Store and mobile conversion features. I set the team's code-review and testing standards and mentored the engineers on it.
+
+## Constraints
+
+- **Fit an existing architecture.** The micro-frontend platform already existed. The job was to build a new module that followed its conventions, not to reinvent them.
+- **Traffic and revenue.** Defects on a storefront serving millions show up as lost sales, so reliability mattered more than speed.
+- **Safe releases.** New functionality had to reach production without disrupting modules other teams owned.
+- **A distributed team.** On-site and offshore engineers working across time zones.
+
+## Architecture
+
+<WsiDiagram />
+
+The registry micro-frontend is a separate Express app that renders pages on the server, along with other performance optimizations, and is deployed independently of the other modules. Each backing microservice runs in its own Docker container on Kubernetes. Data that several modules need lives in a shared global state; everything else stays local to the registry. Webpack bundles and code-splits the front end using standard optimization techniques, so each page loads only what it needs.
+
+## Key decisions and trade-offs
+
+**Building inside the platform, not around it.** Following the existing micro-frontend conventions meant Wedding Registry could be built, tested and deployed on its own schedule while still feeling like one site to shoppers. The trade-off is accepting the platform's constraints instead of choosing everything ourselves.
+
+**Server-side rendering in its own Express app.** Rendering on the server gives shoppers a fast first page on a heavy storefront. The cost is running and scaling another server-side service, rather than shipping static assets alone.
+
+**Feature flags for releases.** Many features were built behind flags, so they could be deployed dark, enabled when ready, and switched off quickly if something went wrong, without a redeploy.
+
+**Shared state kept small.** Only data that genuinely crosses module boundaries goes in global state; the rest stays local. That keeps modules decoupled, at the cost of deciding deliberately where each piece of state belongs.
+
+## Results
+
+- Wedding Registry shipped as a new micro-frontend on a platform serving millions, along with Buy Online / Pickup In Store and mobile conversion features.
+- A predictable release cadence: two-week sprints, with every change promoted through dev, UAT and a final pre-production test stage before production, gated by SonarQube quality checks and automated test suites.
+- Features could be turned on or off with flags, reducing release risk on a high-traffic storefront.
+
+## Stack
+
+Node.js · Express (server-side rendering) · React · Vue · LitElement · Webpack · Java · Spring · Docker · Kubernetes · Jenkins · SonarQube
