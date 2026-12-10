@@ -1,50 +1,58 @@
 ---
-title: Afghanistan's national online passport system
+title: Afghanistan's national passport system, from queue to online
 org: Ministry of Communications & IT
-role: Software Engineer
+role: Software Engineer · 1 of 4 core engineers
 period: 2017 – 2018
-summary: A national-scale public system serving 10,000+ users a day, built on C#, ASP.NET and SQL Server.
-stack: [C#, ASP.NET, SQL Server]
+summary: Replacing an imported legacy desktop system with a web platform used by 300+ staff (up to 40% faster processing), then owning the online application system that cut hours of queueing to minutes.
+stack: [C#, ASP.NET, SQL Server, jQuery, JavaScript, AWS EC2]
 order: 3
 ---
 
 import PassportDiagram from '~/components/diagrams/PassportDiagram.astro';
-import Todo from '~/components/Todo.astro';
 
 ## Context
 
-At Afghanistan's Ministry of Communications and Information Technology, I worked on the national Online Passport System, which moved part of the passport process online for citizens across the country. It served more than 10,000 users a day. <Todo>what the system replaced, and which steps it moved online (application, appointment booking, payment, status tracking?)</Todo>
+Afghanistan's passports were processed with a legacy desktop application, brought in from another country and customized for the Afghan process. It couldn't keep up with daily volumes of 10,000–15,000 applications, and every passport goes through a long workflow: data entry, biometric and iris capture, background and document checks, verification, printing, quality control and stamping.
+
+For applicants, the process was worse. Fill in an application, queue outside the passport directorate for hours, get an approval stamp, collect a payment bill, go to a bank to pay, return to the directorate with every document, then queue again for data entry, before biometrics and everything else could even begin.
 
 ## My role
 
-I was a software engineer on the system and built it with C#, ASP.NET and SQL Server. <Todo>your exact scope: did you lead the design, and how big was the team?</Todo>
-
-In the same role I contributed to a Government Resource Planning platform that was adopted across government offices.
+I was one of four core software engineers on a team of about ten that built the web-based system to replace the legacy desktop application. I then took personal responsibility for the **Online Passport System**, which moved the application step online and removed the first rounds of queueing.
 
 ## Constraints
 
-- **National scale, public stakes.** A passport system is identity infrastructure. Every citizen who uses it needs it to be available and correct.
-- **Daily volume.** 10,000+ users a day. <Todo>peak load, if known</Todo>
-- **Sensitive personal data.** Identity records call for careful access control and data integrity.
+- **Identity data.** Passport records are national identity infrastructure, so security shaped every design choice.
+- **Volume.** 10,000+ applicants a day, and 300+ staff working through the system daily.
+- **Accountability.** Each case had to pass a multi-step approval process across different sections and employees.
+- **Resilience.** Applications and databases needed backups and a way to restore them after a failure.
 
 ## Architecture
 
 <PassportDiagram />
 
-A C# / ASP.NET web application backed by SQL Server. <Todo>main components, integrations, and hosting — only what you can share publicly</Todo>
+**The processing system** is a web application with a C# / ASP.NET backend and a front end in jQuery, HTML, CSS and JavaScript, backed by SQL Server. Both the backend framework and the front-end JavaScript library were custom-built for security reasons. Every case moves through multi-section approvals, and all applications and databases are backed up with restore procedures in place.
+
+**The online application system** runs on AWS EC2. An applicant applies online, and the application is sent over a private VPN to an isolated server inside the passport directorate. The applicant receives a PDF bill with a unique code and pays it at a bank. At the directorate, data entry staff look up the application by that code over a separate VPN, clean and verify the data, and load it into the passport system, and the case continues to biometrics and the rest of the workflow.
 
 ## Key decisions and trade-offs
 
-**A proven, conservative stack.** C#, ASP.NET and SQL Server were a mature, well-supported combination for a government system that had to be dependable from day one, and one that local teams could maintain afterwards. The trade-off was choosing stability and maintainability over newer tools. <Todo>confirm this was the reasoning, or replace it with yours</Todo>
+**Web instead of desktop.** A centralized web application gave 300+ staff the same system, the same rules and the same approval trail, instead of a desktop tool that couldn't keep up. The cost was building and owning the new platform end to end.
 
-**The database as the source of truth.** With identity records at stake, integrity in SQL Server (constraints, transactions) matters more than flexibility. <Todo>any specific design choices here</Todo>
+**Custom security layers.** A custom backend framework and front-end library meant more code to own and maintain, in exchange for tighter control over exactly how the system handled sensitive data.
+
+**The core system never faces the internet.** The public-facing application lives on EC2; the directorate's server is isolated from the network and reachable only over private VPNs. Applicant data crosses that boundary in controlled steps, and staff verify it before it enters the passport system.
+
+**One code ties the journey together.** The unique code on the bill links the online application, the bank payment and the in-person visit, so staff can pull up an application in moments and verify it, instead of re-typing it from paper.
+
+**Hardened uploads.** Several security controls were added on the upload side. The details are intentionally not published.
 
 ## Results
 
-- A national Online Passport System in production, serving 10,000+ users a day.
-- Contributions to a Government Resource Planning platform adopted across government offices.
-- <Todo>metric: processing time before vs. after, applications handled, or reduction in in-person visits</Todo>
+- **Up to 40% more efficient** passport processing than the legacy desktop system, with more control over each step.
+- **In-person waiting cut from hours to 10 minutes or less** for applicants who applied online.
+- A system used daily by **300+ employees**, serving **10,000+ users a day**.
 
 ## Stack
 
-C# · ASP.NET · SQL Server
+C# · ASP.NET (custom backend framework) · jQuery · JavaScript (custom security library) · HTML / CSS · SQL Server · AWS EC2 · private VPNs

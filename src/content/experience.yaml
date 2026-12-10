@@ -95,11 +95,12 @@
   location: Kabul
   start: '2017-10'
   end: '2018-12'
-  summary: Built the national Online Passport System, serving 10,000+ daily users.
+  summary: Core engineer on the national passport system (up to 40% faster processing); owned the online application system that cut queues from hours to minutes.
   highlights:
-    - Built the national Online Passport System (C#, ASP.NET, SQL Server) serving 10,000+ daily users.
+    - One of 4 core software engineers (team of ~10) replacing an imported legacy desktop application with a web-based passport processing system (C#, ASP.NET, SQL Server) used daily by 300+ staff, serving 10,000+ daily users and processing up to 40% more efficiently.
+    - Took personal responsibility for the Online Passport System, which let applicants apply online and pay by bank with a unique code, cutting in-person waiting from hours to 10 minutes or less.
     - Contributed to a Government Resource Planning platform adopted across government offices.
-  stack: [C#, ASP.NET, SQL Server]
+  stack: [C#, ASP.NET, SQL Server, jQuery, JavaScript, AWS EC2]
   caseStudy: national-passport-system
   featured: false
 
