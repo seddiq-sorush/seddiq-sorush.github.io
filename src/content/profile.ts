@@ -26,7 +26,7 @@ export const profile = {
   /** Recognizable names for the hero proof line. */
   notableOrgs: ['Apple', 'Williams-Sonoma', 'U.S. Dept. of State', 'Sacramento County'],
 
-  email: 'seddiq.sorush@gmail.com',
+  email: 'seddiq.sorush.contact@gmail.com',
   resumePdf: '/resume.pdf',
 
   links: {
