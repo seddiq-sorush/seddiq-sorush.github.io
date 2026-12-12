@@ -14,7 +14,7 @@ export const nowItems: NowItem[] = [
   },
   {
     title: 'Beacon',
-    body: 'A Claude API project in Rust and Python. TODO(Sid): one-line description of what it does.',
+    body: 'How I’m learning AI engineering and Rust together: a document search and question-answering system on the Claude API. The plan is Rust for the API client, search index and gateway, and Python for the agent and evals. Early days.',
     status: 'building',
   },
   {
